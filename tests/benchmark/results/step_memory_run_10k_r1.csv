@@ -1,0 +1,11 @@
+"label","step","module","browser_seconds","container","mem_before_MiB","peak_MiB","cpu_end_utc","cpu_seconds","samples"
+"run_10k_r1","upload","DATA",2,"wonderful_yalow",381,1255,"17:11:28",7,3
+"run_10k_r1","import","DATA",8,"wonderful_yalow",457,1753,"17:11:34",11,3
+"run_10k_r1","add_samples","DATA",24.1,"wonderful_yalow",1255,1753,"17:11:50",18,6
+"run_10k_r1","scran","NORM",220.7,"loving_ride",831,9467,"17:16:01",215,42
+"run_10k_r1","hvg","DIMRED",75.5,"upbeat_mccarthy",805,3073,"17:17:55",80,16
+"run_10k_r1","pca","DIMRED",30.1,"upbeat_mccarthy",3039,5170,"17:18:28",34,8
+"run_10k_r1","umap","DIMRED",56.2,"upbeat_mccarthy",3052,5639,"17:19:06",39,13
+"run_10k_r1","clustering","CLUSTER",64.2,"pedantic_mestorf",2832,8422,"17:21:06",63,13
+"run_10k_r1","dea","DEA",1864.5,"crazy_proskuriakova",2804,20982,"17:52:18",1833,331
+"run_10k_r1","sct","NORM",204.8,"elegant_grothendieck",819,15258,"17:56:40",200,38
