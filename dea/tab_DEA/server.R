@@ -8,21 +8,28 @@ get_dea_allMethods <- function(ID, mat, group1, group2, methods, token){
   library(Seurat)
   library(matrixStats)
   
-  ram <- memuse::Sys.meminfo()
-  
-  while (ram$freeram@size < 20){
-    
-    print("Available RAM:")
-    
-    print(print(ram$freeram@size))
-    
-    print("Waiting for available memory to run DEA.")
-    
-    Sys.sleep(30)
-    
-    ram <- memuse::Sys.meminfo()
+  # Wait until enough memory is available before starting the DEA.
+  # Threshold in GiB: environment variable SCSTUDIO_DEA_MIN_FREE_GB (default 2).
+  # Available memory is MemAvailable from /proc/meminfo (free + reclaimable cache), always
+  # converted to GiB; the previous check compared memuse's size without its unit, so it read
+  # "5 GiB" as 5 and "500 MiB" as 500.
+  min_free_gb <- suppressWarnings(as.numeric(Sys.getenv("SCSTUDIO_DEA_MIN_FREE_GB", "2")))
+  if (is.na(min_free_gb)) min_free_gb <- 2
+  available_gb <- function() {
+    mi <- tryCatch(readLines("/proc/meminfo"), error = function(e) character(0))
+    kb <- as.numeric(sub("^MemAvailable:\\s+([0-9]+) kB$", "\\1", grep("^MemAvailable:", mi, value = TRUE)))
+    if (length(kb) == 1 && !is.na(kb)) return(kb / 2^20)
+    memuse::mu.size(memuse::Sys.meminfo()$freeram, as.is = FALSE) / 2^30
   }
-  
+
+  while ((free_gb <- available_gb()) < min_free_gb){
+
+    print(sprintf("Available RAM: %.1f GiB (need %.1f GiB). Waiting for available memory to run DEA.",
+                  free_gb, min_free_gb))
+
+    Sys.sleep(30)
+  }
+
   
   get_dea <- function(mat, method, group1, group2){
     
