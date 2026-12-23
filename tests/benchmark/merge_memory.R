@@ -3,7 +3,21 @@
 # container used, memory before the step, peak memory during it, CPU-busy end time.
 #
 # Usage: Rscript merge_memory.R <scstudio_mem.csv> <label> [<label> ...]
-# Output: results/step_memory_<first label>.csv
+# Output: results/step_memory_<first label>.csv, columns:
+#   label, step, module   which run and step (from results/steps.csv)
+#   browser_seconds       time from clicking the step's button to its result appearing in the
+#                         browser; background jobs (PCA, UMAP, DEA) are rounded up to the app's
+#                         30 s refresh, so use cpu_seconds for those
+#   container             the module container this session used (the one with the most CPU
+#                         during the step)
+#   mem_before_MiB        that container's memory at the last reading before the step started
+#   peak_MiB              highest memory reading of that container during the step
+#   cpu_end_utc           last reading with >20% CPU during the step, i.e. when the work ended
+#   cpu_seconds           step start (browser click) to cpu_end_utc
+#   samples               number of memory readings of that container within the step window
+#                         (step start - 5 s to step end + 5 s). Readings are ~6 s apart, so for
+#                         steps with few samples (< ~10) peak_MiB may miss a short spike and
+#                         should be read as a lower bound.
 
 args <- commandArgs(trailingOnly = TRUE)
 mem <- read.csv(args[1], stringsAsFactors = FALSE)
