@@ -1,0 +1,17 @@
+## host
+ProductName:		macOS
+ProductVersion:		27.0
+BuildVersion:		26A428
+arm64
+Apple M1
+8
+8589934592
+## docker
+client=29.10.2 server=29.10.2 linux/arm64
+CPUs=8 Mem=6189047808 OS=Docker Desktop
+## images (DEA: martabica/scstudio-dea:1.7)
+DATA martabica/scstudio-selectdata:1.1 sha256:73adec5f5acdc478aa17d8dbf6dac005861e50525360daba479d5064d43b7ad9 amd64
+NORM martabica/scstudio-normalization:1.1 sha256:fabbbb75101efe4c30290bed2b37493ec20236ede5ab5375142361e2b6a85a8a amd64
+DIMRED martabica/scstudio-dimred:1.1 sha256:8a79f40bf8a71c42de8f98931c3f53a54e05ce0fe6852e753f469b5a5794afb4 amd64
+CLUSTER martabica/scstudio-clustering:1.1 sha256:5c0187718f634fa665955211e0abf637ae0b0144ba4bb803bcc155afdc1503b9 amd64
+DEA martabica/scstudio-dea:1.7 sha256:d3332bdd8c01e549d2fa53820ed875ae2c6fb3c32edd8cb7c69096e8759147e8 amd64

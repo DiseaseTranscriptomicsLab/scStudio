@@ -4,6 +4,8 @@
 #         GSM*_{barcodes,features,matrix}.{tsv,mtx}.gz
 # Output: <out_dir>/GSE279741_<n>cells.rds  Seurat objects (raw counts + sample metadata), nested
 #         random subsets stratified by sample, fixed seed; plus subsets.csv (sizes, md5).
+#         Files that already exist are not rewritten (their md5 stays valid). New files are saved
+#         with xz compression: the public server rejects uploads somewhere between 57 and 114 MB.
 #
 # Usage: Rscript build_subsets.R <raw_dir> <out_dir>
 
@@ -11,7 +13,7 @@ suppressPackageStartupMessages({ library(Matrix); library(Seurat) })
 args <- commandArgs(trailingOnly = TRUE)
 raw_dir <- args[1]; out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
-sizes <- c(5000, 10000, 20000, 40000)          # plus the full dataset
+sizes <- c(1000, 2500, 5000, 10000, 15000, 20000, 40000)   # plus the full dataset (1000, 2500, 15000 added after the first build)
 set.seed(20261223)
 
 samples <- sub("_barcodes\\.tsv\\.gz$", "", list.files(raw_dir, "_barcodes\\.tsv\\.gz$"))
@@ -46,7 +48,7 @@ for (n in c(sizes, ncol(counts))) {
   m <- m[Matrix::rowSums(m) > 0, ]               # drop genes with no counts in this subset
   obj <- CreateSeuratObject(m, meta.data = meta[keep, ], project = "GSE279741")
   f <- file.path(out_dir, sprintf("GSE279741_%dcells.rds", n))
-  saveRDS(obj, f)
+  if (!file.exists(f)) saveRDS(obj, f, compress = "xz") else message("kept existing ", f)
   info[[length(info) + 1]] <- data.frame(file = basename(f), cells = ncol(m), genes = nrow(m),
     nonzero = length(m@x), dense_copy_GB = round(nrow(m) * ncol(m) * 8 / 1e9, 1),
     size_MB = round(file.size(f) / 1e6), md5 = unname(tools::md5sum(f)),

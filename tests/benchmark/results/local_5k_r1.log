@@ -1,0 +1,38 @@
+== local_5k_r1 (GSE279741_5000cells.rds)
+  upload      ok           1.1s  
+  import      ok           4.0s   Successfully uploaded data.
+  add_samples ok          10.0s   Dataset ready for analysis.
+done: local_5k_r1 token mfxu3r8hfr
+session token: mfxu3r8hfr
+== local_5k_r1 (GSE279741_5000cells.rds)
+resuming session mfxu3r8hfr
+  scran       ok          90.4s   
+done: local_5k_r1 token mfxu3r8hfr
+== local_5k_r1 (GSE279741_5000cells.rds)
+resuming session mfxu3r8hfr
+  hvg         ok          36.5s   New subset of features available.
+  pca         ok          22.1s   New dimensionality reduction plot available.
+  umap        ok          26.1s   New dimensionality reduction plot available.
+done: local_5k_r1 token mfxu3r8hfr
+== local_5k_r1 (GSE279741_5000cells.rds)
+resuming session mfxu3r8hfr
+  clustering  ok          22.1s   
+done: local_5k_r1 token mfxu3r8hfr
+== local_5k_r1 (GSE279741_5000cells.rds)
+resuming session mfxu3r8hfr
+./run_local.sh: line 60: 98475 Terminated: 15          Rscript run_workflow.R "$rds" "$label" --server=$URL --steps="$2" $3
+== local_5k_r1 (GSE279741_5000cells.rds)
+resuming session mfxu3r8hfr
+  sct         error      168.7s  app session disconnected (server error or container stopped) Normalizing data...
+[1] TRUE
+done: local_5k_r1 token mfxu3r8hfr
+done: local_5k_r1 token mfxu3r8hfr
+./run_local.sh: line 80: 97273 Terminated: 15          ( while true; do
+    now=$(date -u +%Y-%m-%dT%H:%M:%S); docker stats --no-stream --format '{{.ID}},{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}' | while IFS=, read -r id name cpu m memp; do
+        img=$(docker inspect --format '{{.Config.Image}}' "$id" 2>/dev/null); case "$img" in 
+            *scstudio*)
+                echo "$now,$name,$img,$cpu,\"$m\",$memp"
+            ;;
+        esac;
+    done >> "$mem"; sleep 2;
+done )

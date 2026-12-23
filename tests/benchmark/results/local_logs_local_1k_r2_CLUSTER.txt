@@ -1,0 +1,369 @@
+
+R version 4.1.2 (2021-11-01) -- "Bird Hippie"
+Copyright (C) 2021 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> shiny::runApp('/home/app', host='0.0.0.0', port=3838)
+Loading required package: shiny
+Loading required package: ggraph
+Loading required package: ggplot2
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:data.table’:
+
+    between, first, last
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘DT’
+
+The following objects are masked from ‘package:shiny’:
+
+    dataTableOutput, renderDataTable
+
+Loading required package: bit
+
+Attaching package: ‘bit’
+
+The following object is masked from ‘package:dplyr’:
+
+    symdiff
+
+The following object is masked from ‘package:data.table’:
+
+    setattr
+
+The following object is masked from ‘package:base’:
+
+    xor
+
+Attaching package ff
+- getOption("fftempdir")=="/tmp/RtmpcBSifi/ff"
+
+- getOption("ffextension")=="ff"
+
+- getOption("ffdrop")==TRUE
+
+- getOption("fffinonexit")==TRUE
+
+- getOption("ffpagesize")==65536
+
+- getOption("ffcaching")=="mmnoflush"  -- consider "ffeachflush" if your system stalls on large writes
+
+- getOption("ffbatchbytes")==16777216 -- consider a different value for tuning your system
+
+- getOption("ffmaxbytes")==536870912 -- consider a different value for tuning your system
+
+
+Attaching package: ‘ff’
+
+The following objects are masked from ‘package:utils’:
+
+    write.csv, write.csv2
+
+The following objects are masked from ‘package:base’:
+
+    is.factor, is.ordered
+
+ggfun v0.1.6 Learn more at https://yulab-smu.top/
+
+Please cite:
+
+D Wang, G Chen, L Li, S Wen, Z Xie, X Luo, L Zhan, S Xu, J Li, R
+Wang, Q Wang, G Yu. Reducing language barriers, promoting information
+absorption, and communication using fanyi. Chinese Medical Journal. 2024,
+137(16):1950-1956. doi: 10.1097/CM9.0000000000003242
+
+
+Attaching package: ‘ggpubr’
+
+The following objects are masked from ‘package:ggfun’:
+
+    get_legend, theme_transparent
+
+
+Attaching package: ‘gplots’
+
+The following object is masked from ‘package:stats’:
+
+    lowess
+
+
+Attaching package: ‘gridExtra’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+
+Attaching package: ‘matrixStats’
+
+The following object is masked from ‘package:dplyr’:
+
+    count
+
+
+Attaching package: ‘plotly’
+
+The following object is masked from ‘package:ggplot2’:
+
+    last_plot
+
+The following object is masked from ‘package:stats’:
+
+    filter
+
+The following object is masked from ‘package:graphics’:
+
+    layout
+
+Loading required package: SingleCellExperiment
+Loading required package: SummarizedExperiment
+Loading required package: MatrixGenerics
+
+Attaching package: ‘MatrixGenerics’
+
+The following objects are masked from ‘package:matrixStats’:
+
+    colAlls, colAnyNAs, colAnys, colAvgsPerRowSet, colCollapse,
+    colCounts, colCummaxs, colCummins, colCumprods, colCumsums,
+    colDiffs, colIQRDiffs, colIQRs, colLogSumExps, colMadDiffs,
+    colMads, colMaxs, colMeans2, colMedians, colMins, colOrderStats,
+    colProds, colQuantiles, colRanges, colRanks, colSdDiffs, colSds,
+    colSums2, colTabulates, colVarDiffs, colVars, colWeightedMads,
+    colWeightedMeans, colWeightedMedians, colWeightedSds,
+    colWeightedVars, rowAlls, rowAnyNAs, rowAnys, rowAvgsPerColSet,
+    rowCollapse, rowCounts, rowCummaxs, rowCummins, rowCumprods,
+    rowCumsums, rowDiffs, rowIQRDiffs, rowIQRs, rowLogSumExps,
+    rowMadDiffs, rowMads, rowMaxs, rowMeans2, rowMedians, rowMins,
+    rowOrderStats, rowProds, rowQuantiles, rowRanges, rowRanks,
+    rowSdDiffs, rowSds, rowSums2, rowTabulates, rowVarDiffs, rowVars,
+    rowWeightedMads, rowWeightedMeans, rowWeightedMedians,
+    rowWeightedSds, rowWeightedVars
+
+Loading required package: GenomicRanges
+Loading required package: stats4
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following object is masked from ‘package:gridExtra’:
+
+    combine
+
+The following objects are masked from ‘package:dplyr’:
+
+    combine, intersect, setdiff, union
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Loading required package: S4Vectors
+
+Attaching package: ‘S4Vectors’
+
+The following object is masked from ‘package:plotly’:
+
+    rename
+
+The following objects are masked from ‘package:Matrix’:
+
+    expand, unname
+
+The following object is masked from ‘package:gplots’:
+
+    space
+
+The following objects are masked from ‘package:dplyr’:
+
+    first, rename
+
+The following objects are masked from ‘package:data.table’:
+
+    first, second
+
+The following objects are masked from ‘package:base’:
+
+    expand.grid, I, unname
+
+Loading required package: IRanges
+
+Attaching package: ‘IRanges’
+
+The following object is masked from ‘package:plotly’:
+
+    slice
+
+The following objects are masked from ‘package:dplyr’:
+
+    collapse, desc, slice
+
+The following object is masked from ‘package:data.table’:
+
+    shift
+
+Loading required package: GenomeInfoDb
+Loading required package: Biobase
+Welcome to Bioconductor
+
+    Vignettes contain introductory material; view with
+    'browseVignettes()'. To cite Bioconductor, see
+    'citation("Biobase")', and for packages 'citation("pkgname")'.
+
+
+Attaching package: ‘Biobase’
+
+The following object is masked from ‘package:MatrixGenerics’:
+
+    rowMedians
+
+The following objects are masked from ‘package:matrixStats’:
+
+    anyMissing, rowMedians
+
+Attaching SeuratObject
+Attaching sp
+
+Attaching package: ‘Seurat’
+
+The following object is masked from ‘package:SummarizedExperiment’:
+
+    Assays
+
+The following object is masked from ‘package:DT’:
+
+    JS
+
+
+Attaching package: ‘shinydashboard’
+
+The following object is masked from ‘package:graphics’:
+
+    box
+
+
+Attaching package: ‘shinyjs’
+
+The following object is masked from ‘package:sp’:
+
+    show
+
+The following object is masked from ‘package:SeuratObject’:
+
+    show
+
+The following object is masked from ‘package:SingleCellExperiment’:
+
+    show
+
+The following object is masked from ‘package:SummarizedExperiment’:
+
+    show
+
+The following object is masked from ‘package:Biobase’:
+
+    show
+
+The following object is masked from ‘package:GenomicRanges’:
+
+    show
+
+The following object is masked from ‘package:GenomeInfoDb’:
+
+    show
+
+The following object is masked from ‘package:IRanges’:
+
+    show
+
+The following object is masked from ‘package:S4Vectors’:
+
+    show
+
+The following object is masked from ‘package:stats4’:
+
+    show
+
+The following object is masked from ‘package:Matrix’:
+
+    show
+
+The following object is masked from ‘package:shiny’:
+
+    runExample
+
+The following objects are masked from ‘package:methods’:
+
+    removeClass, show
+
+[1] "Sucessfully loaded libraries."
+[1] "Successfully loaded tabs."
+
+Listening on http://0.0.0.0:3838
+[1] "2026-12-23 21:33:09 UTC"
+[1] "Running jobs"
+NULL
+[1] "Job result"
+Error in if (check_md5sum_metadata != overall_vars$md5$metadata) { : 
+  argument is of length zero
+Error in if (md5_hvgs != overall_vars$md5$hvgs) { : 
+  argument is of length zero
+Error in if (md5_clusters != overall_vars$md5$clusters) { : 
+  argument is of length zero
+[1] "Plotting marker genes table"
+[1] "./tokens/jdv0vra3e1/countMatrices.rds"
+[1] "./tokens/jdv0vra3e1/metadata.rds"
+[1] "./tokens/jdv0vra3e1/mat_names.rds"
+[1] "./tokens/jdv0vra3e1/report.rds"
+[1] "./tokens/jdv0vra3e1/hvgs.rds"
+[1] "./tokens/jdv0vra3e1/dimred.rds"
+[1] "2026-12-23 21:33:16 UTC"
+[1] "Running jobs"
+NULL
+[1] "Job result"
+[1] "Plotting marker genes table"
+[1] "Plotting marker genes table"
+Error in if (input$select_features_cgraph == "All") { : 
+  argument is of length zero
+[1] "Calculating clusters using Seurat's Graph-based approach."
+[1] "Running clustering..."
+Computing nearest neighbor graph
+Computing SNN
+[1] "Clustering job finished successfully."
+[1] "Report on clustering assay was updated."
+[1] "Plotting marker genes table"
+[1] "Plotting marker genes table"
+Scale for edge_alpha is already present.
+Adding another scale for edge_alpha, which will replace the existing scale.

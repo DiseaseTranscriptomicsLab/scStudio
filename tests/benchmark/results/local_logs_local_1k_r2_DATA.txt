@@ -1,0 +1,147 @@
+
+R version 4.1.2 (2021-11-01) -- "Bird Hippie"
+Copyright (C) 2021 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu (64-bit)
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> shiny::runApp('/home/app', host='0.0.0.0', port=3838)
+Loading required package: shiny
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:data.table’:
+
+    between, first, last
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘DT’
+
+The following objects are masked from ‘package:shiny’:
+
+    dataTableOutput, renderDataTable
+
+Loading required package: Biobase
+Loading required package: BiocGenerics
+
+Attaching package: ‘BiocGenerics’
+
+The following objects are masked from ‘package:dplyr’:
+
+    combine, intersect, setdiff, union
+
+The following objects are masked from ‘package:stats’:
+
+    IQR, mad, sd, var, xtabs
+
+The following objects are masked from ‘package:base’:
+
+    anyDuplicated, append, as.data.frame, basename, cbind, colnames,
+    dirname, do.call, duplicated, eval, evalq, Filter, Find, get, grep,
+    grepl, intersect, is.unsorted, lapply, Map, mapply, match, mget,
+    order, paste, pmax, pmax.int, pmin, pmin.int, Position, rank,
+    rbind, Reduce, rownames, sapply, setdiff, sort, table, tapply,
+    union, unique, unsplit, which.max, which.min
+
+Welcome to Bioconductor
+
+    Vignettes contain introductory material; view with
+    'browseVignettes()'. To cite Bioconductor, see
+    'citation("Biobase")', and for packages 'citation("pkgname")'.
+
+Setting options('download.file.method.GEOquery'='auto')
+Setting options('GEOquery.inmemory.gpl'=FALSE)
+Attaching SeuratObject
+Attaching sp
+
+Attaching package: ‘Seurat’
+
+The following object is masked from ‘package:DT’:
+
+    JS
+
+
+Attaching package: ‘shinydashboard’
+
+The following object is masked from ‘package:graphics’:
+
+    box
+
+
+Attaching package: ‘shinyjs’
+
+The following object is masked from ‘package:sp’:
+
+    show
+
+The following object is masked from ‘package:SeuratObject’:
+
+    show
+
+The following object is masked from ‘package:Matrix’:
+
+    show
+
+The following object is masked from ‘package:GEOquery’:
+
+    show
+
+The following object is masked from ‘package:Biobase’:
+
+    show
+
+The following object is masked from ‘package:shiny’:
+
+    runExample
+
+The following objects are masked from ‘package:methods’:
+
+    removeClass, show
+
+[1] "Sucessfully loaded libraries."
+[1] "Seurat V5 compatibility"
+[1] "Successfully loaded tabs."
+
+Listening on http://0.0.0.0:3838
+[1] "jdv0vra3e1"
+[1] "Here"
+/home/app/tokens/jdv0vra3e1/countMatrices.rds 
+                                           NA 
+NULL
+Error in if (check_md5sum_countMatrices != overall_vars$md5$countMatrices) { : 
+  argument is of length zero
+[1] "Here"
+/home/app/tokens/jdv0vra3e1/countMatrices.rds 
+                                           NA 
+NULL
+Error in if (check_md5sum_countMatrices != overall_vars$md5$countMatrices) { : 
+  argument is of length zero
+[1] "Merging matrices..."
+[1] "Merge of matrices complete."
+[1] "New raw count matrix ready"
+[1] 19290  1000
+[1] "Here"
+/home/app/tokens/jdv0vra3e1/countMatrices.rds 
+           "41a9c5b3db241328291075a404e6573c" 
+/home/app/tokens/jdv0vra3e1/countMatrices.rds 
+           "41a9c5b3db241328291075a404e6573c" 

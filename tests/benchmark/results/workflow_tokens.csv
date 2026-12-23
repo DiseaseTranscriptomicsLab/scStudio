@@ -4,3 +4,8 @@
 "dryrun_5k","GSE279741_5000cells.rds","vrxvs8djof","https://compbio.imm.medicina.ulisboa.pt/app_direct_i","2026-12-23T16:38:46.243Z"
 "run_10k_r1","GSE279741_10000cells.rds","vrfbplqsjk","https://compbio.imm.medicina.ulisboa.pt/app_direct_i","2026-12-23T17:11:56.493Z"
 "run_20k_r1","GSE279741_20000cells_xz.rds","kizxml0crf","https://compbio.imm.medicina.ulisboa.pt/app_direct_i","2026-12-23T18:33:15.282Z"
+"run_15k_r1","GSE279741_15000cells.rds","li44n8ghq0","https://compbio.imm.medicina.ulisboa.pt/app_direct_i","2026-12-23T20:50:17.467Z"
+"local_1k_r1","GSE279741_1000cells.rds","zw4lfbxt2l","http://localhost:3838/","2026-12-23T21:13:36.931Z"
+"local_1k_r2","GSE279741_1000cells.rds","jdv0vra3e1","http://localhost:3838/","2026-12-23T21:30:40.984Z"
+"local_2.5k_r1","GSE279741_2500cells.rds","4s2zwmd67r","http://localhost:3838/","2026-12-23T21:41:10.727Z"
+"local_5k_r1","GSE279741_5000cells.rds","mfxu3r8hfr","http://localhost:3838/","2026-12-23T22:00:54.123Z"

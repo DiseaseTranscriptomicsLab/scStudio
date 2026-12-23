@@ -1,0 +1,21 @@
+session token: zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+  dea         ok         379.8s   New DEA available.
+[1] TRUE
+done: local_1k_r1 token zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+  sct         ok          32.2s   
+[1] TRUE
+done: local_1k_r1 token zw4lfbxt2l
+done: local_1k_r1 token zw4lfbxt2l
+/private/tmp/claude-501/s/358928006347/scratchpad/run_local_exec.sh: line 80: 90452 Terminated: 15          ( while true; do
+    now=$(date -u +%Y-%m-%dT%H:%M:%S); docker stats --no-stream --format '{{.ID}},{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}' | while IFS=, read -r id name cpu m memp; do
+        img=$(docker inspect --format '{{.Config.Image}}' "$id" 2>/dev/null); case "$img" in 
+            *scstudio*)
+                echo "$now,$name,$img,$cpu,\"$m\",$memp"
+            ;;
+        esac;
+    done >> "$mem"; sleep 2;
+done )

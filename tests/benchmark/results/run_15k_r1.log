@@ -1,0 +1,21 @@
+== run_15k_r1 (GSE279741_15000cells.rds)
+  upload      ok           2.0s  
+  import      ok          12.0s   Successfully uploaded data.
+  add_samples ok          34.1s   Dataset ready for analysis.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  scran       ok         433.4s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  hvg         ok          84.7s   New subset of features available.
+  pca         ok          38.1s   New dimensionality reduction plot available.
+  umap        ok          48.2s   New dimensionality reduction plot available.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  clustering  ok         114.4s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  dea         ok        2691.5s   New DEA available.
+[1] TRUE
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  sct         ok         279.5s   
+[1] TRUE
+done: run_15k_r1 token li44n8ghq0
+Error: unexpected symbol in "th Normalization"
+Execution halted

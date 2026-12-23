@@ -1,0 +1,40 @@
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+  upload      ok           1.1s  
+  import      ok           2.0s   Successfully uploaded data.
+  add_samples ok           4.0s   Dataset ready for analysis.
+done: local_2.5k_r1 token 4s2zwmd67r
+session token: 4s2zwmd67r
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+resuming session 4s2zwmd67r
+  scran       ok          44.2s   
+done: local_2.5k_r1 token 4s2zwmd67r
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+resuming session 4s2zwmd67r
+  hvg         ok          27.3s   New subset of features available.
+  pca         ok          22.1s   New dimensionality reduction plot available.
+  umap        ok          26.1s   New dimensionality reduction plot available.
+done: local_2.5k_r1 token 4s2zwmd67r
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+resuming session 4s2zwmd67r
+  clustering  ok          12.1s   
+done: local_2.5k_r1 token 4s2zwmd67r
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+resuming session 4s2zwmd67r
+  dea         ok         798.3s   New DEA available.
+[1] TRUE
+done: local_2.5k_r1 token 4s2zwmd67r
+== local_2.5k_r1 (GSE279741_2500cells.rds)
+resuming session 4s2zwmd67r
+  sct         ok          74.3s   
+[1] TRUE
+done: local_2.5k_r1 token 4s2zwmd67r
+done: local_2.5k_r1 token 4s2zwmd67r
+/private/tmp/claude-501/s/358928006347/scratchpad/run_local_exec.sh: line 80: 93855 Terminated: 15          ( while true; do
+    now=$(date -u +%Y-%m-%dT%H:%M:%S); docker stats --no-stream --format '{{.ID}},{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}' | while IFS=, read -r id name cpu m memp; do
+        img=$(docker inspect --format '{{.Config.Image}}' "$id" 2>/dev/null); case "$img" in 
+            *scstudio*)
+                echo "$now,$name,$img,$cpu,\"$m\",$memp"
+            ;;
+        esac;
+    done >> "$mem"; sleep 2;
+done )

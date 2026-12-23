@@ -1,0 +1,32 @@
+== local_1k_r1 (GSE279741_1000cells.rds)
+  upload      ok           1.1s  
+  import      ok           4.0s   Successfully uploaded data.
+  add_samples ok           4.0s   Dataset ready for analysis.
+done: local_1k_r1 token zw4lfbxt2l
+session token: zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+  scran       ok          24.1s   
+done: local_1k_r1 token zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+  hvg         ok          24.2s   New subset of features available.
+  pca         ok          22.1s   New dimensionality reduction plot available.
+  umap        ok          26.1s   New dimensionality reduction plot available.
+done: local_1k_r1 token zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+  clustering  ok           6.0s   
+done: local_1k_r1 token zw4lfbxt2l
+== local_1k_r1 (GSE279741_1000cells.rds)
+resuming session zw4lfbxt2l
+./run_local.sh: line 56: 88438 Terminated: 15          ( while true; do
+    now=$(date -u +%Y-%m-%dT%H:%M:%S); docker stats --no-stream --format '{{.ID}},{{.Name}},{{.CPUPerc}},{{.MemUsage}},{{.MemPerc}}' | while IFS=, read -r id name cpu m memp; do
+        img=$(docker inspect --format '{{.Config.Image}}' "$id" 2>/dev/null); case "$img" in 
+            *scstudio*)
+                echo "$now,$name,$img,$cpu,\"$m\",$memp"
+            ;;
+        esac;
+    done >> "$mem"; sleep 2;
+done )
+./run_local.sh: line 56: 89484 Terminated: 15          Rscript run_workflow.R "$rds" "$label" --server=$URL --steps="$2" $3

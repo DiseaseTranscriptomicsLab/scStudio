@@ -1,0 +1,11 @@
+"label","step","module","browser_seconds","container","mem_before_MiB","peak_MiB","cpu_end_utc","cpu_seconds","samples"
+"run_15k_r1","upload","DATA",2,"amazing_kapitsa",405,1240,"20:49:33",5,2
+"run_15k_r1","import","DATA",12,"amazing_kapitsa",405,2276,"20:49:44",14,4
+"run_15k_r1","add_samples","DATA",34.1,"amazing_kapitsa",1900,2276,"20:50:12",29,8
+"run_15k_r1","scran","NORM",433.4,"reverent_babbage",818,13732,"20:57:56",429,81
+"run_15k_r1","hvg","DIMRED",84.7,"jovial_margulis",730,4238,"20:59:45",74,17
+"run_15k_r1","pca","DIMRED",38.1,"jovial_margulis",4198,7368,"21:00:40",41,9
+"run_15k_r1","umap","DIMRED",48.2,"jovial_margulis",4371,7844,"21:01:18",37,10
+"run_15k_r1","clustering","CLUSTER",114.4,"hardcore_panini",3982,11264,"21:04:12",115,23
+"run_15k_r1","dea","DEA",2691.5,"amazing_sammet",3951,31805,"21:49:17",2662,473
+"run_15k_r1","sct","NORM",279.5,"keen_shockley",819,23368,"21:54:51",275,53

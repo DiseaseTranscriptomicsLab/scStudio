@@ -9,7 +9,7 @@
 # Usage (from this folder):
 #   Rscript run_workflow.R <seurat.rds> <label> [--condition=age --group1=aged_25mo --group2=young_3mo]
 #                          [--token=<existing session token>: skip import, continue that session]
-#                          [--server=https://.../app_direct_i] [--steps=import,scran,...]
+#                          [--server=https://.../app_direct_i | http://localhost:3838/] [--steps=import,scran,...]
 # Output (appended): results/steps.csv   one row per step: label, step, module, token,
 #                    start/end time (UTC, from the browser), seconds, outcome, messages shown
 #                    results/workflow_tokens.csv   the session token of every run (sessions are kept)
@@ -31,7 +31,10 @@ condition <- opt("condition", "age"); group1 <- opt("group1", "aged_25mo"); grou
 resume_token <- opt("token", NA)   # skip import and continue an existing session
 steps_to_run <- strsplit(opt("steps", "import,scran,hvg,pca,umap,clustering,dea,sct"), ",")[[1]]
 step_timeout <- as.numeric(opt("timeout", 6 * 3600))     # per step, seconds
-module_url <- function(id) sprintf("%s/scStudio_%s/_/", server, id)
+# a ShinyProxy server (one URL per module) or one local module container (README "Running the
+# App with Docker"; run_local.sh starts the right module before each step): --server=http://localhost:3838/
+local_mode <- grepl("^http://(localhost|127\\.0\\.0\\.1)", server)
+module_url <- function(id) if (local_mode) server else sprintf("%s/scStudio_%s/_/", server, id)
 
 dir.create("results/screens", recursive = TRUE, showWarnings = FALSE)
 now <- function() format(Sys.time(), "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC")

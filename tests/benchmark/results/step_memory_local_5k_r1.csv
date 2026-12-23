@@ -1,0 +1,11 @@
+"label","step","module","browser_seconds","container","mem_before_MiB","peak_MiB","cpu_end_utc","cpu_seconds","samples"
+"local_5k_r1","upload","DATA",1.1,"scs_local",574,1036,"22:00:43",5,4
+"local_5k_r1","import","DATA",4,"scs_local",574,1049,"22:00:46",7,4
+"local_5k_r1","add_samples","DATA",10,"scs_local",1036,1049,"22:00:49",6,5
+"local_5k_r1","scran","NORM",90.4,"scs_local",841,5295,"22:02:47",88,31
+"local_5k_r1","hvg","DIMRED",36.5,"scs_local",927,3413,"22:03:55",41,15
+"local_5k_r1","pca","DIMRED",22.1,"scs_local",2163,3811,"22:04:20",26,10
+"local_5k_r1","umap","DIMRED",26.1,"scs_local",2252,3833,"22:04:42",22,10
+"local_5k_r1","clustering","CLUSTER",22.1,"scs_local",1905,4483,"22:05:35",21,9
+"local_5k_r1","dea","DEA",41,"scs_local",2037,4984,"22:06:46",37,16
+"local_5k_r1","sct","NORM",168.7,"scs_local",1143,5443,"22:16:50",164,53
