@@ -28,4 +28,4 @@ jobs:
         context: ./dimred    
         file: ./dimred/Dockerfile  
         push: true
-        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-dimred:1.1
+        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-dimred:1.2
