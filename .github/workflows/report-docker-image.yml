@@ -28,4 +28,4 @@ jobs:
         context: ./report   
         file: ./report/Dockerfile  
         push: true
-        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-report:1.1
+        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-report:1.2
