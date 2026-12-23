@@ -26,6 +26,10 @@ RUN R -e 'install.packages("BiocManager", repos=Sys.getenv("RSPM"))'
 RUN R -e 'BiocManager::install(version="3.14", ask=FALSE)'
 
 RUN R -e 'BiocManager::install(c("ggtree","scuttle","BiocSingular","fgsea"), ask=FALSE)'
+# Required by tab_DEA/server.R: memuse (free-RAM check before each DEA job) and MAST (default DEA method)
+RUN R -e 'install.packages("memuse", repos=Sys.getenv("RSPM"))'
+RUN R -e 'BiocManager::install("MAST", ask=FALSE)'
+RUN R -e 'stopifnot(requireNamespace("memuse"), requireNamespace("MAST"), requireNamespace("spatstat.core"), requireNamespace("matrixStats"))'
 
 # GitHub package without pulling incompatible deps
 RUN R -e 'remotes::install_github("XiaoLuo-boy/ggheatmap", dependencies=FALSE)'
