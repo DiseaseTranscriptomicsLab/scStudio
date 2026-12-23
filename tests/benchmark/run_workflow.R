@@ -1,7 +1,7 @@
 # Run a full scStudio workflow through a real (headless) Chrome and log when each step starts
 # and ends, for the runtime benchmark (reviewer comment 1).
 #
-#   import (Data) -> scran normalization (Normalization) -> variable genes + PCA + UMAP
+#   import (Data) -> [QC gene filter (Quality control), with --qc_min_cells] -> scran normalization (Normalization) -> variable genes + PCA + UMAP
 #   (Dimensionality reduction) -> graph clustering (Clustering) -> differential expression
 #   (DEA) -> SCTransform normalization (Normalization; run last so its extra matrix does not
 #   enlarge the session loaded by the other steps)
@@ -9,6 +9,7 @@
 # Usage (from this folder):
 #   Rscript run_workflow.R <seurat.rds> <label> [--condition=age --group1=aged_25mo --group2=young_3mo]
 #                          [--token=<existing session token>: skip import, continue that session]
+#                          [--qc_min_cells=N: add the QC gene filter after import, keeping genes expressed in > N cells]
 #                          [--server=https://.../app_direct_i | http://localhost:3838/] [--steps=import,scran,...]
 # Output (appended): results/steps.csv   one row per step: label, step, module, token,
 #                    start/end time (UTC, from the browser), seconds, outcome, messages shown
@@ -29,7 +30,8 @@ rds <- normalizePath(args[1]); label <- args[2]
 server <- opt("server", "https://compbio.imm.medicina.ulisboa.pt/app_direct_i")
 condition <- opt("condition", "age"); group1 <- opt("group1", "aged_25mo"); group2 <- opt("group2", "young_3mo")
 resume_token <- opt("token", NA)   # skip import and continue an existing session
-steps_to_run <- strsplit(opt("steps", "import,scran,hvg,pca,umap,clustering,dea,sct"), ",")[[1]]
+qc_min_cells <- opt("qc_min_cells", NA)   # QC gene filter: keep genes expressed in more than this many cells
+steps_to_run <- strsplit(opt("steps", paste0("import,", if (!is.na(qc_min_cells)) "qc_genes,", "scran,hvg,pca,umap,clustering,dea,sct")), ",")[[1]]
 step_timeout <- as.numeric(opt("timeout", 6 * 3600))     # per step, seconds
 # a ShinyProxy server (one URL per module) or one local module container (README "Running the
 # App with Docker"; run_local.sh starts the right module before each step): --server=http://localhost:3838/
@@ -159,6 +161,19 @@ tok_file <- "results/workflow_tokens.csv"
 write.table(data.frame(label = label, input = basename(rds), token = token, server = server, created_utc = now()),
             tok_file, sep = ",", row.names = FALSE, col.names = !file.exists(tok_file), append = file.exists(tok_file))
 if (!ok) stop("import failed; stopping this workflow")
+}
+
+# 0b. QC gene filter (QC module, Genes tab, "Remove features"): keep genes with total counts > 0
+#     and expressed in more than --qc_min_cells cells; removes the other genes from every matrix
+if ("qc_genes" %in% steps_to_run && !is.na(qc_min_cells)) {
+  b <- open_module("QC"); load_token(b, token); show_tab(b, "Genes")
+  set_text(b, "select_nr_counts", "0"); set_text(b, "select_nr_cells", qc_min_cells)
+  ok <- run_step(b, "qc_genes", "QC", token, function() {
+    click(b, "remove_features")
+    if (!wait_for(b, "!!document.getElementById('ok_remove_genes')", 60)) stop("remove-genes dialog did not open")
+    Sys.sleep(1); click(b, "ok_remove_genes")
+  }, done_js = "Array.from(document.querySelectorAll('.shiny-notification-content-text')).some(e => e.innerText.includes('Successfully removed'))")
+  b$close(); if (!ok) stop("QC gene filter failed; stopping")
 }
 
 # 1. scran normalization

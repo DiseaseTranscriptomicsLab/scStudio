@@ -31,7 +31,7 @@ mem$t <- as.POSIXct(mem$time, tz = "UTC", format = "%Y-%m-%dT%H:%M:%S")
 mem$mib <- to_mib(trimws(sub(" /.*", "", mem$mem_usage)))
 mem$host_gib <- to_mib(trimws(sub(".*/ ", "", mem$mem_usage))) / 1024
 mem$cpu <- as.numeric(sub("%", "", mem$cpu))
-module_image <- c(DATA = "selectdata", NORM = "normalization", DIMRED = "dimred",
+module_image <- c(DATA = "selectdata", QC = "qc", NORM = "normalization", DIMRED = "dimred",
                   CLUSTER = "clustering", DEA = "dea")
 
 steps <- read.csv("results/steps.csv", stringsAsFactors = FALSE)

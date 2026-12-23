@@ -1,0 +1,15 @@
+== run_25k_qc5_r1 (GSE279741_25000cells.rds)
+  upload      ok           3.1s  
+  import      ok          20.1s   Successfully uploaded data.
+  add_samples ok          58.2s   Dataset ready for analysis.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  qc_genes    ok          56.2s   Successfully removed 16730 genes
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  scran       ok         651.2s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  hvg         ok          27.9s   New subset of features available.
+  pca         ok          32.2s   New dimensionality reduction plot available.
+  umap        ok          60.1s   New dimensionality reduction plot available.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  clustering  ok         212.5s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate

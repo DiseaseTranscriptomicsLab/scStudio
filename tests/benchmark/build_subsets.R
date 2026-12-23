@@ -13,7 +13,7 @@ suppressPackageStartupMessages({ library(Matrix); library(Seurat) })
 args <- commandArgs(trailingOnly = TRUE)
 raw_dir <- args[1]; out_dir <- args[2]
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
-sizes <- c(1000, 2500, 5000, 10000, 15000, 20000, 40000)   # plus the full dataset (1000, 2500, 15000 added after the first build)
+sizes <- c(1000, 2500, 5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000)   # plus the full dataset (1000, 2500, 15000, 25000, 30000, 50000 added after the first build)
 set.seed(20261223)
 
 samples <- sub("_barcodes\\.tsv\\.gz$", "", list.files(raw_dir, "_barcodes\\.tsv\\.gz$"))
