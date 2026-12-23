@@ -9,8 +9,10 @@
 #   obs_names        original cell barcodes (rownames of metadata.rds); obs$cell_id = scStudio's
 #                    internal cell id, used as column name in the session's matrices and embeddings
 #   var_names        gene names as stored in the session (rownames of the raw count matrix)
-#   X                raw counts (sparse); also in layers$counts
-#   layers$<name>    each normalized matrix of the session (e.g. scran, sct), stored sparse. A matrix
+#   X                the first normalized matrix of the session (e.g. scran; uns$scStudio$X names it);
+#                    raw counts when the session has no normalized matrix
+#   layers$counts    raw counts (sparse)
+#   layers$<name>    every other normalized matrix (e.g. sct), stored sparse. A matrix
 #                    computed on fewer genes (SCTransform drops genes) has 0 for the genes it lacks;
 #                    var$in_<name> marks which genes it covers.
 #   obs              all cell metadata, plus clusters as <analysis>_res_<resolution> (categorical)
@@ -105,9 +107,13 @@ uns <- list(scStudio = list(token = token, matrices = names(mats),
 for (id in names(dea)) { d <- dea[[id]]; colnames(d) <- make.names(colnames(d)); rownames(d) <- NULL
                          uns[[if (startsWith(id, "dea_")) id else paste0("dea_", id)]] <- d }
 
-adata <- AnnData(X = layers$counts, obs = obs, var = var, layers = layers,
+# X = the first normalized matrix (the usual AnnData layout: normalized values in X, raw counts in
+# layers$counts); with no normalized matrix in the session, X = raw counts
+x_name <- if (length(layers) > 1) names(layers)[2] else "counts"
+uns$scStudio$X <- x_name
+adata <- AnnData(X = layers[[x_name]], obs = obs, var = var, layers = layers[names(layers) != x_name],
                  obsm = obsm, varm = varm, uns = uns)
 write_h5ad(adata, out, mode = "w")
 message(sprintf("wrote %s: %d cells x %d genes; layers: %s; obsm: %s; obs columns: %d; uns: %s",
-                out, nrow(obs), nrow(var), paste(names(layers), collapse = ", "),
+                out, nrow(obs), nrow(var), paste(c(paste0("X=", x_name), setdiff(names(layers), x_name)), collapse = ", "),
                 paste(names(obsm), collapse = ", "), ncol(obs), paste(names(uns), collapse = ", ")))

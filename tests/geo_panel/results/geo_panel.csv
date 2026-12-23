@@ -1,0 +1,2 @@
+"gse","token","server","load_start_utc","load_seconds","load_ok","n_datasets","datasets","n_metadata_columns","build_ok","build_seconds","merged_genes","merged_cells","messages"
+"GSE84133","ich0uh4ph5","http://localhost:3838/","2026-12-23T23:30:55.837Z",190.4,TRUE,6,"GSM2230757_human1_umifm_counts;GSM2230758_human2_umifm_counts;GSM2230759_human3_umifm_counts;GSM2230760_human4_umifm_counts;GSM2230761_mouse1_umifm_counts;GSM2230762_mouse2_umifm_counts",4,FALSE,45.1,NA,NA," app session disconnected"

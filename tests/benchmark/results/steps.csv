@@ -110,3 +110,5 @@
 "run_25k_qc5_r1","GSE279741_25000cells.rds","pca","DIMRED","il2pmbrc0p","2026-12-23T23:00:27.756Z","2026-12-23T23:00:59.924Z",32.2,"ok"," New dimensionality reduction plot available."
 "run_25k_qc5_r1","GSE279741_25000cells.rds","umap","DIMRED","il2pmbrc0p","2026-12-23T23:01:03.590Z","2026-12-23T23:02:03.685Z",60.1,"ok"," New dimensionality reduction plot available."
 "run_25k_qc5_r1","GSE279741_25000cells.rds","clustering","CLUSTER","il2pmbrc0p","2026-12-23T23:02:45.853Z","2026-12-23T23:06:18.383Z",212.5,"ok"," "
+"run_25k_qc5_r1","GSE279741_25000cells.rds","dea","DEA","il2pmbrc0p","2026-12-23T23:07:00.681Z","2026-12-23T23:30:52.312Z",1431.6,"ok"," New DEA available."
+"run_25k_qc5_r1","GSE279741_25000cells.rds","sct","NORM","il2pmbrc0p","2026-12-23T23:31:22.379Z","2026-12-23T23:35:57.635Z",275.3,"ok"," "

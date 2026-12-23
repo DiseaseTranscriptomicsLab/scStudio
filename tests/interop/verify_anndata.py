@@ -35,15 +35,15 @@ check("metadata and clusters", not bad, f"{len(meta_cols)} columns" + (f"; diffe
 
 for m in summary.matrices[0].split(";"):
     layer = "counts" if m == "rawCountMatrix" else m
-    X = a.layers[layer]
+    X = a.X if layer == a.uns["scStudio"]["X"] else a.layers[layer]
+    layer = "X" if layer == a.uns["scStudio"]["X"] else f"layers['{layer}']"
     col = np.asarray(X.sum(axis=1)).ravel()
     gsum = np.asarray(X.sum(axis=0)).ravel()
     covered = genes[f"sum_{m}"].notna().values
     ok = close(col, cells[f"sum_{m}"]) and close(gsum[covered], genes.loc[covered, f"sum_{m}"])
     nnz = np.asarray((X != 0).sum(axis=1)).ravel()
     ok = ok and (nnz == cells[f"nnz_{m}"].values).all()
-    check(f"matrix {m} (layer '{layer}')", ok, f"{covered.sum()} genes covered; per-cell and per-gene sums, non-zeros")
-check("X equals raw counts", close(np.asarray(a.X.sum(axis=1)).ravel(), cells.sum_rawCountMatrix))
+    check(f"matrix {m} ({layer})", ok, f"{covered.sum()} genes covered; per-cell and per-gene sums, non-zeros")
 
 for f in sorted(glob.glob(os.path.join(truth, "emb_*.csv"))):
     eid = os.path.basename(f)[4:-4]

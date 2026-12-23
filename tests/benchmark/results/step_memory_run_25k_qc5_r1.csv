@@ -1,0 +1,12 @@
+"label","step","module","browser_seconds","container","mem_before_MiB","peak_MiB","cpu_end_utc","cpu_seconds","samples"
+"run_25k_qc5_r1","upload","DATA",3.1,"busy_allen",381,684,"22:45:01",5,3
+"run_25k_qc5_r1","import","DATA",20.1,"busy_allen",392,3119,"22:45:23",24,6
+"run_25k_qc5_r1","add_samples","DATA",58.2,"busy_allen",2208,3142,"22:46:13",54,12
+"run_25k_qc5_r1","qc_genes","QC",56.2,"elastic_wescoff",2579,3065,"22:48:01",52,12
+"run_25k_qc5_r1","scran","NORM",651.2,"practical_noether",857,10486,"22:59:23",647,121
+"run_25k_qc5_r1","hvg","DIMRED",27.9,"confident_dubinsky",844,3251,"23:00:29",33,7
+"run_25k_qc5_r1","pca","DIMRED",32.2,"confident_dubinsky",3251,5727,"23:01:02",34,7
+"run_25k_qc5_r1","umap","DIMRED",60.1,"confident_dubinsky",3380,5754,"23:01:51",47,13
+"run_25k_qc5_r1","clustering","CLUSTER",212.5,"vigorous_feistel",4446,8276,"23:06:18",212,40
+"run_25k_qc5_r1","dea","DEA",1431.6,"unruffled_robinson",3070,24115,"23:30:18",1397,248
+"run_25k_qc5_r1","sct","NORM",275.3,"inspiring_swartz",828,16046,"23:35:51",269,52
