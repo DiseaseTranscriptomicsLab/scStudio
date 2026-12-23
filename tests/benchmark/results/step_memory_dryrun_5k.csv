@@ -1,0 +1,11 @@
+"label","step","module","browser_seconds","container","mem_before_MiB","peak_MiB","cpu_end_utc","cpu_seconds","samples"
+"dryrun_5k","upload","DATA",2,"gallant_cannon",381,763,"16:38:28",3,2
+"dryrun_5k","import","DATA",4,"gallant_cannon",381,1003,"16:38:34",7,3
+"dryrun_5k","add_samples","DATA",14,"gallant_cannon",763,1003,"16:38:39",7,5
+"dryrun_5k","scran","NORM",94.3,"vigilant_allen",820,5214,"16:40:45",89,19
+"dryrun_5k","hvg","DIMRED",64.2,"unruffled_dewdney",720,1962,"16:42:23",65,14
+"dryrun_5k","pca","DIMRED",24.1,"unruffled_dewdney",1962,2903,"16:42:34",8,6
+"dryrun_5k","umap","DIMRED",40.1,"unruffled_dewdney",1945,3558,"16:43:18",25,9
+"dryrun_5k","clustering","CLUSTER",28.1,"boring_hellman",2595,4516,"16:44:34",26,7
+"dryrun_5k","dea","DEA",947.2,"trusting_roentgen",1806,10660,"17:00:39",930,170
+"dryrun_5k","sct","NORM",130.4,"confident_hypatia",829,7724,"17:03:29",123,25

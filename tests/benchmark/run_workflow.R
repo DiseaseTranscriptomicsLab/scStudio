@@ -213,7 +213,7 @@ if ("dea" %in% steps_to_run) {
   set_select(b, "dea_group1", group1); set_select(b, "dea_group2", group2)
   set_select(b, "select_method_dea", "MAST"); set_text(b, "dea_id", "dea")
   ok <- run_step(b, "dea", "DEA", token, function() click(b, "run_dea"),
-                 done_js = has_option("select_dea", "dea"))
+                 done_js = has_option("select_dea", "dea_MAST"))   # results are stored as <id>_<method>
   b$close()
 }
 
