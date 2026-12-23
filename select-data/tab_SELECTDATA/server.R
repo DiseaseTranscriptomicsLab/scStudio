@@ -23,9 +23,20 @@ get_geo <- function(geo_id){
   # is a dataframe with metadata 
   
   print(paste("Retrieving",geo_id, "from GEO.", sep =" " ))
-  
-  # get metadata
-  gse <- getGEO(geo_id)
+
+  # Raw downloads are only needed to build the session object. Remove them when this
+  # function exits, whether it succeeds or fails, so they do not accumulate on disk.
+  raw_data_dir <- paste0(getwd(), "/session_data/", geo_id)
+  geo_meta_dir <- tempfile(paste0(geo_id, "_meta_"))
+  dir.create(geo_meta_dir)
+  on.exit({
+    unlink(raw_data_dir, recursive = TRUE)
+    unlink(geo_meta_dir, recursive = TRUE)
+  }, add = TRUE)
+
+  # get metadata (series matrix and platform files go to a separate temporary folder,
+  # so they are not picked up as count matrices in session_data/<geo_id>)
+  gse <- getGEO(geo_id, destdir = geo_meta_dir)
   gse <- gse[[1]]
   metadata <- pData(gse)
   
@@ -146,8 +157,6 @@ get_geo <- function(geo_id){
   new_metadata$cell_id <- mats_identifiers
   
   print("Data preparation was successful.")
-  
-  unlink(paste0(getwd(),"/session_data/",geo_id), recursive = TRUE)
 
   return(list(count_matrices, new_metadata))
 } #close get_geo function
