@@ -28,4 +28,4 @@ jobs:
         context: ./clustering    
         file: ./clustering/Dockerfile  
         push: true
-        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-clustering:1.1
+        tags: ${{ secrets.DOCKERHUB_MB_USERNAME }}/scstudio-clustering:1.2
