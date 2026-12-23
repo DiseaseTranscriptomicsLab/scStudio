@@ -1,0 +1,5 @@
+"case","expected","imported","n_cells","cells_ok","genes_ok","counts_ok","metadata_ok","result","detail","environment"
+"01_v5_single_layer","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","session export 01_v5_single_layer_3yyasp41u1.zip"
+"02_v5_split_layers","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","session export 02_v5_split_layers_em4grd213t.zip"
+"03_v5_merged_different_genes","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","session export 03_v5_merged_different_genes_phbws5ps4z.zip"
+"04_assay_v3_structure","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","session export 04_assay_v3_structure_mjsbzyy7o2.zip"

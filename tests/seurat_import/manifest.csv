@@ -1,0 +1,5 @@
+"case","description","expected","file","size_MB","md5","n_genes","n_cells","built_with"
+"01_v5_single_layer","Seurat v5 (Assay5), one counts layer; normalized, scaled, PCA, UMAP, clusters","import","inputs/01_v5_single_layer.rds",4.72,"39a12ece1753f8d69173699a04020c60",1200,1000,"R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"02_v5_split_layers","Seurat v5, counts split into one layer per sample (counts.A, counts.B), not joined","import","inputs/02_v5_split_layers.rds",4.94,"6ef6afe5ac76002c436491736bb9a0f4",1200,1000,"R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"03_v5_merged_different_genes","Seurat v5 merge of two objects with partly different genes (split layers, unequal features)","import","inputs/03_v5_merged_different_genes.rds",0.93,"78973a48a251a0e338e4dc4a4aed4568",1200,1000,"R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"04_assay_v3_structure","Seurat object with a v3/v4-style Assay (built with SeuratObject 5, Assay.version v3)","import","inputs/04_assay_v3_structure.rds",4.74,"14164a9a376feb9e5703c4a6f8cb51eb",1200,1000,"R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"

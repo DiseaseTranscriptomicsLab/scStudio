@@ -1,0 +1,5 @@
+"case","outcome","user_message","upload_s","load_s","add_samples_s","download_s","token","saved","deleted"
+"01_v5_single_layer","session saved and exported","Successfully uploaded data. | Dataset ready for analysis.",1.00767993927002,4.0132110118866,1.00712609291077,0.445307016372681,"3yyasp41u1",TRUE,FALSE
+"02_v5_split_layers","session saved and exported","Dataset ready for analysis.",1.00895500183105,4.02481007575989,1.00968623161316,0.271880149841309,"em4grd213t",TRUE,FALSE
+"03_v5_merged_different_genes","session saved and exported","Successfully uploaded data. | Dataset ready for analysis.",1.00799012184143,4.01423597335815,1.01350998878479,0.243881940841675,"phbws5ps4z",TRUE,FALSE
+"04_assay_v3_structure","session saved and exported","Successfully uploaded data. | Dataset ready for analysis.",1.00978684425354,4.01549983024597,1.0111870765686,0.25061297416687,"mjsbzyy7o2",TRUE,FALSE

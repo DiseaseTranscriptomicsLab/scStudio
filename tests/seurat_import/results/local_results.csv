@@ -1,0 +1,7 @@
+"case","expected","imported","n_cells","cells_ok","genes_ok","counts_ok","metadata_ok","result","detail","environment"
+"01_v5_single_layer","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"02_v5_split_layers","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"03_v5_merged_different_genes","import",TRUE,1000,TRUE,TRUE,TRUE,TRUE,"PASS","note: metadata$dataset holds barcodes, not the dataset name","R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"
+"04_assay_v3_structure","import",FALSE,NA,NA,NA,NA,NA,"FAIL","The `slot` argument of `GetAssayData()` was deprecated in SeuratObject
+5.0.0 and is now defunct.
+ℹ Please use the `layer` argument instead.","R 4.5.2; Seurat 5.4.0; SeuratObject 5.3.0"

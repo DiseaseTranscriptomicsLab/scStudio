@@ -1,0 +1,5 @@
+"case","token","server","created","input_md5","tests_commit","retrieved_ok","last_checked"
+"01_v5_single_layer","3yyasp41u1","https://compbio.imm.medicina.ulisboa.pt/app_direct_i/scStudio_DATA/_/","2026-12-23 14:22:24 WET","39a12ece1753f8d69173699a04020c60","f7811ba",TRUE,"2026-12-23 14:22:49 WET - retrieved, contents PASS"
+"02_v5_split_layers","em4grd213t","https://compbio.imm.medicina.ulisboa.pt/app_direct_i/scStudio_DATA/_/","2026-12-23 14:22:24 WET","6ef6afe5ac76002c436491736bb9a0f4","f7811ba",TRUE,"2026-12-23 14:23:13 WET - retrieved, contents PASS"
+"03_v5_merged_different_genes","phbws5ps4z","https://compbio.imm.medicina.ulisboa.pt/app_direct_i/scStudio_DATA/_/","2026-12-23 14:22:24 WET","78973a48a251a0e338e4dc4a4aed4568","f7811ba",TRUE,"2026-12-23 14:23:36 WET - retrieved, contents PASS"
+"04_assay_v3_structure","mjsbzyy7o2","https://compbio.imm.medicina.ulisboa.pt/app_direct_i/scStudio_DATA/_/","2026-12-23 14:22:24 WET","14164a9a376feb9e5703c4a6f8cb51eb","f7811ba",TRUE,"2026-12-23 14:24:00 WET - retrieved, contents PASS"
