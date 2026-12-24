@@ -6,3 +6,6 @@ Unhandled promise error: Chromote: timed out waiting for response to command Pag
   scran       ok          20.1s   
 Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
   hvg         ok          45.7s   New subset of features available.
+  pca         ok          22.1s   New dimensionality reduction plot available.
+  umap        ok          26.1s   New dimensionality reduction plot available.
+done: seed_1k_server_r1 token jxqxn5l11w
