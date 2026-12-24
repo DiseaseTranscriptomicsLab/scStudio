@@ -48,7 +48,9 @@ get_geo <- function(geo_id){
   print("Download complete.")
   
   count_matrices_samples <-  str_extract(names(count_matrices), "^GS[EM][0-9]*")
-  
+  # files whose names do not start with a GEO accession are attributed to the series
+  count_matrices_samples[is.na(count_matrices_samples)] <- geo_id
+
   # metadata is usually stored at the sample level (tissue, patient, etc.) level, we need to 
   #convert at the cell-level
   df_sample_level <- data.frame(sample = count_matrices_samples,
@@ -189,6 +191,9 @@ get_GEOcountMatrix <- function(geo_id){
       if (choose_workflow == 4){
         matrices <- workflow4(folder_name)
       }
+      if (length(matrices) == 0){
+        stop("No count matrix with more than 10 cells and 100 genes was found in the supplementary files.")
+      }
       return(matrices)
 } #close get_GEOcountMatrix
 
@@ -222,15 +227,19 @@ workflow1 <- function(dataset_path){
       if (is.na(sample_name)){sample_name <- file}  
       
       # check if file is xlsx
-      if (identical(grep("xlsx", file), integer(1))){
-        cm <- read_excel(file_path)
-        rownames(cm) <- cm[,1]
-      } #close if 
-      
+      if (grepl("\\.xlsx?$", file, ignore.case = TRUE)){
+        cm <- as.data.frame(readxl::read_excel(file_path))
+      } #close if
+
       else{
         cm <- as.data.frame(fread(file_path))
-        rownames(cm) <- cm[,1]
       } #close else
+
+      cm <- skip_title_rows(cm)
+
+      # gene names can be repeated (e.g. symbols mapped from several Ensembl IDs);
+      # make them unique, as Seurat's Read10X does, instead of failing
+      rownames(cm) <- make.unique(as.character(cm[,1]))
       
       cm_clean <- remove_bad_columns(cm) 
       
@@ -241,6 +250,38 @@ workflow1 <- function(dataset_path){
   
   return(count_matrices)
 } #close workflow1
+
+# SKIP TITLE ROWS -----------------------------------------------------------------------------------------
+skip_title_rows <- function(cm){
+  # Requires: cm is a data.frame read from a table, genes in the first column
+  # Returns: the same table without any title rows above the real header. When the data
+  #          columns are not numeric, the first of the top 5 rows after which nearly all values
+  #          are numbers is taken as the header.
+  if (ncol(cm) < 3 || nrow(cm) < 3){return(cm)}
+  if (all(sapply(cm[, -1, drop = FALSE], is.numeric))){return(cm)}
+
+  share_numeric <- function(v){
+    v <- v[!is.na(v) & v != ""]
+    if (length(v) == 0){return(NA)}
+    mean(!is.na(suppressWarnings(as.numeric(v))))
+  } #close share_numeric
+
+  for (i in 1:min(5, nrow(cm) - 2)){
+    below <- cm[(i + 1):min(i + 50, nrow(cm)), -1, drop = FALSE]
+    shares <- sapply(below, share_numeric)
+    header_numeric <- share_numeric(as.character(unlist(cm[i, -1])))
+    if (mean(shares > 0.9, na.rm = TRUE) > 0.9 && !is.na(header_numeric) && header_numeric < 0.5){
+      header <- as.character(unlist(cm[i, ]))
+      empty <- is.na(header) | header == ""
+      header[empty] <- paste0("V", which(empty))
+      cm <- cm[-(1:i), , drop = FALSE]
+      colnames(cm) <- make.unique(header)
+      print(paste("Skipped", i, "title row(s) above the header."))
+      return(cm)
+    } #close if
+  } #close for loop
+  return(cm)
+} #close skip_title_rows
 
 # REMOVE BAD COLUMNS -----------------------------------------------------------------------------------------
 remove_bad_columns <- function(mat){
@@ -270,41 +311,56 @@ workflow2 <- function(dataset_path){
   # Returns: count_matrices is a list of count matrices
   # This workflow is applied when count matrices are stored in the 10X format
   
-  all_files <- list.files(path = dataset_path, pattern = "mtx")
   count_matrices <- list()
-  subsample_names <- c()
-  
-  mat_names <- gsub("*\\.mtx.gz", "", all_files)
-  
-  other_names <- list.files(path = dataset_path ,pattern= ".+barcodes.[tc]sv.gz|.+cells.[tc]sv.gz")
-  
-  for (mat_name in mat_names){
-  subsample_names <- c(subsample_names, 
-                       find_sample_name(mat_name, other_names))
-  } #close for loop
-  
-  subsample_names <- unique(subsample_names)
- 
-  for(sample in subsample_names){
-    
-    barcode_path <- paste(dataset_path,
-      list.files(path = dataset_path ,pattern=paste(sample, ".+barcodes.[tc]sv|", sample ,".+cells.[tc]sv", sep ="")), sep ="/")
-    
-    features_path <- list.files(
-      path = dataset_path, pattern=paste(sample, ".+features.[tc]sv|", sample,".+genes.[tc]sv", sep =""))
-    
-    # some datasets do not include a features files for each sample
-    if (length(features_path) > 0){features_path <- paste(dataset_path,features_path, sep ="/")}
-    else{
-      # in that case, there should be a general features file for all count matrices
-      print("No specific features file included.")
-      features_path <- paste(dataset_path,
-                             list.files(path = dataset_path ,pattern="genes|features"), sep ="/")
-      } #close else
-    
-    matrix_path <- paste(dataset_path,
-      list.files(path = dataset_path ,pattern=paste(sample, ".+mtx.gz", sep ="")), sep = "/")
-    
+
+  # matrix, barcodes and features files, compressed or not, with .tsv, .csv or .txt extensions
+  mtx_files <- list.files(path = dataset_path, pattern = "\\.mtx(\\.gz)?$", ignore.case = TRUE)
+  bc_files  <- list.files(path = dataset_path, pattern = "(barcodes|cells)[^/]*\\.(tsv|csv|txt)(\\.gz)?$", ignore.case = TRUE)
+  ft_files  <- list.files(path = dataset_path, pattern = "(features|genes)[^/]*\\.(tsv|csv|txt)(\\.gz)?$", ignore.case = TRUE)
+
+  # the three files of one sample share the same name once the extension and the file-type
+  # word are removed, wherever that word is (GSM1_matrix_A.mtx.gz, GSM1_barcodes_A.tsv.gz -> GSM1_A)
+  file_key <- function(f){
+    k <- sub("\\.(mtx|tsv|csv|txt)(\\.gz)?$", "", f, ignore.case = TRUE)
+    k <- gsub("(^|[_.-])(matrix|rawcounts|raw_counts|counts|barcodes|cells|features|genes)(?=[_.-]|$)", "\\1", k,
+              ignore.case = TRUE, perl = TRUE)
+    k <- gsub("[_.-]+", "_", k)
+    gsub("^_|_$", "", k)
+  } #close file_key
+
+  # when keys do not match exactly, fall back to the file sharing the longest name prefix
+  pick_file <- function(mtx_file, candidates){
+    if (length(candidates) == 0){return(character(0))}
+    exact <- candidates[file_key(candidates) == file_key(mtx_file)]
+    if (length(exact) == 1){return(exact)}
+    if (length(candidates) == 1){return(candidates)} # one file shared by all matrices
+    prefix_len <- sapply(candidates, function(cand){
+      a <- strsplit(mtx_file, "")[[1]]; b <- strsplit(cand, "")[[1]]
+      n <- min(length(a), length(b)); m <- which(a[1:n] != b[1:n])
+      if (length(m) == 0) n else m[1] - 1
+    })
+    best <- candidates[prefix_len == max(prefix_len)]
+    if (length(best) == 1){return(best)}
+    return(character(0))
+  } #close pick_file
+
+  for(mtx_file in mtx_files){
+
+    sample <- file_key(mtx_file)
+    if (sample == ""){sample <- sub("\\.mtx(\\.gz)?$", "", mtx_file)}
+
+    barcode_file <- pick_file(mtx_file, bc_files)
+    features_file <- pick_file(mtx_file, ft_files)
+
+    if (length(barcode_file) == 0 | length(features_file) == 0){
+      print(paste("Could not find the barcodes and features files of", mtx_file))
+      next
+    } #close if
+
+    barcode_path <- paste(dataset_path, barcode_file, sep = "/")
+    features_path <- paste(dataset_path, features_file, sep = "/")
+    matrix_path <- paste(dataset_path, mtx_file, sep = "/")
+
     mtx <- readMM(file = matrix_path)
     print("Read matrix successfully.")
     
@@ -339,6 +395,13 @@ workflow2 <- function(dataset_path){
     } #close else
     print("Features read successfully.")
     
+    # some submitters store the matrix as cells x genes: transpose it when its rows,
+    # not its columns, match the number of barcodes
+    if (nrow(mtx) == nrow(barcode.names) && ncol(mtx) != nrow(barcode.names)){
+      print("Matrix stored as cells x genes; transposing.")
+      mtx <- t(mtx)
+    } #close if
+
     # attribute the barcodes to the cells
     step1 <- try(colnames(mtx) <- barcode.names$V1)
     

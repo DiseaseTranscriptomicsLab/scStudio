@@ -33,6 +33,7 @@ RUN R -e 'install.packages("stringi", repos="https://packagemanager.rstudio.com/
 RUN R -e 'install.packages("stringr", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 RUN R -e 'install.packages("vroom", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 RUN R -e 'install.packages("hdf5r", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
+RUN R -e 'install.packages("readxl", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 
 RUN R -e 'install.packages("BiocManager")'
 
