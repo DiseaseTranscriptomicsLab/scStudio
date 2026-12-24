@@ -1,4 +1,4 @@
-# GEO ingestion test panel (reviewer comment 4): import public GEO series through scStudio's Data
+# GEO ingestion test panel: import public GEO series through scStudio's Data
 # module exactly as a user would (GEO ID -> Load -> Add samples), one accession at a time, and
 # record what happened.
 #
@@ -104,10 +104,11 @@ for (gse in ids) {
   wait_for(b, sprintf("(%s) || (%s)", idle_js, disconnected_js), timeout, every = 5)
   t1 <- now()
   disconnected <- isTRUE(js(b, disconnected_js))
-  msg_load <- if (disconnected) "app session disconnected" else js(b, notes_js)
+  timed_out <- !disconnected && !isTRUE(js(b, idle_js))
+  msg_load <- if (disconnected) "app session disconnected" else if (timed_out) sprintf("timed out after %d s", timeout) else js(b, notes_js)
   samples <- if (disconnected) character(0) else unlist(js(b, options_js("selectCountMatrices")))
   samples <- samples[nzchar(samples)]
-  load_ok <- !disconnected && length(samples) > 0 && !grepl("Download failed", msg_load)
+  load_ok <- !disconnected && !timed_out && length(samples) > 0 && !grepl("Download failed", msg_load)
   try(b$screenshot(file.path("results/screens", paste0(gse, "_load.png"))), silent = TRUE)
   message(sprintf("  load: %s in %.0f s, %d datasets; %s", if (load_ok) "ok" else "FAILED",
                   secs(t0, t1), length(samples), msg_load))

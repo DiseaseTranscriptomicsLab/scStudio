@@ -1,7 +1,7 @@
 # Logging scStudio container memory during the benchmark
 
 We are measuring how much time and memory each scStudio analysis step uses on the public
-server (reviewer request). The steps are run from a browser. The browser can see the time but
+server. The steps are run from a browser. The browser can see the time but
 not the memory, so we need a memory log from the host while the runs happen.
 
 Everything below only reads information; nothing is changed on the server.

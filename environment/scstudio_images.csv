@@ -1,0 +1,12 @@
+image,module,docker_hub_tag,digest,R,Seurat,SeuratObject,scran,scater,scuttle,BiocSingular,uwot,Rtsne,MAST,limma,fgsea,GEOquery,Matrix,shiny,SingleCellExperiment,sctransform,hdf5r,readxl
+martabica/scstudio-selectdata,"Data import (GEO, files, Seurat/SCE objects)",1.2,sha256:c87d2993dfc39516c0804653c61d78f8cb68c85f1157e6f45b4d236c00b10355,4.1.2,4.1.1,4.1.0,-,-,-,-,0.1.11,0.16,-,3.50.3,-,2.62.2,1.5-3,1.6.0,-,0.3.3,1.3.8,1.4.2
+martabica/scstudio-qc,Quality control,1.1,sha256:4ec34097d00f359b664dbcbaa173f9e4caca1d34314f8610efdb5cfe405e7a83,4.1.2,4.1.1,4.1.0,1.22.1,1.22.0,1.4.0,1.10.0,0.1.11,0.16,-,3.50.3,-,-,1.3-4,1.6.0,1.16.0,0.3.3,-,-
+martabica/scstudio-normalization,Normalization,1.1,sha256:ca895f57e9d3285ee84b14c5dcbe016a532e0e05858fd525fd27ef715b665c0e,4.1.2,4.1.1,4.1.0,1.22.1,1.22.0,1.4.0,1.10.0,0.1.11,0.16,-,3.50.3,-,-,1.3-4,1.6.0,1.16.0,0.3.3,-,-
+martabica/scstudio-dimred,Dimensionality reduction,1.1,sha256:fc1279c03ca2538e5ff2cbe87dcc324eee17f0926d710206a0b40f08b29d6b80,4.1.2,-,-,1.22.1,1.22.0,1.4.0,1.10.0,0.2.3,0.15,-,3.50.3,-,-,1.3-4,1.6.0,1.16.0,-,-,-
+martabica/scstudio-clustering,Clustering,1.1,sha256:2a8313babc88464735d6215596302927e3b022cbb0f71ca3bb24fd99addc9392,4.1.2,4.1.1,4.1.0,-,-,1.4.0,1.10.0,0.1.11,0.16,1.20.0,-,-,-,1.3-4,1.6.0,1.16.0,0.3.3,-,-
+martabica/scstudio-dea,Differential expression,1.6,sha256:69ca5ddbf6b98c8dbeadacc297215eb2c5c60cf70f27e7cd88ae42c8eed8b20a,4.1.2,4.1.1,4.1.0,-,-,1.4.0,1.10.0,0.1.11,0.16,-,-,1.20.0,-,1.4-0,1.7.1,1.16.0,0.3.3,-,-
+martabica/scstudio-fea,Functional enrichment,1.4,sha256:eeb619ddc07a8a6679e9c043837bf98ee9348c059b77a027f2d3a2372a4b17a8,4.5.2,5.4.0,5.3.0,-,-,1.20.0,1.26.1,0.2.4,0.17,-,3.66.0,1.36.2,-,1.7-4,1.13.0,1.32.0,0.4.3,-,-
+martabica/scstudio-featureplots,Feature plots,1.1,sha256:755a9b0ced7df5e3ae247f94dc312fe2e751ba0525ae65a7a193ddd0304b2fd4,4.1.2,4.1.1,4.1.0,-,-,1.4.0,1.10.0,0.1.11,0.16,-,-,-,-,1.3-4,1.6.0,1.16.0,0.3.3,-,-
+martabica/scstudio-report,Report,1.1,sha256:ad2b6f6eb2ec41346173acdf905da5b3d1b615e8f6dca4ccdcf1a9ccc09ab959,4.1.2,4.1.1,4.1.0,1.22.1,1.22.0,1.4.0,1.10.0,0.1.11,0.16,-,3.50.3,1.20.0,2.62.2,1.3-4,1.7.1,1.16.0,0.3.3,-,-
+martabica/scstudio-settings,Settings,1.1,sha256:177a31c07e96423a78d62cbf52994c915571ec1351152abe3acb88e0a8266eff,4.1.2,-,-,-,-,-,1.10.0,-,-,-,-,-,-,1.3-4,1.6.0,-,-,-,-
+martabica/scstudio-home,Home,1.2,sha256:a3db97fd17b7a108d94a6ec3db86a5555403052a2d63c21ceb0e1e6987afd351,4.1.2,-,-,-,-,-,-,-,-,-,-,-,-,1.3-4,1.6.0,-,-,-,-

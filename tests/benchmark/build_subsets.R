@@ -1,4 +1,4 @@
-# Build the benchmark inputs for reviewer comment 1 from GSE279741 (Sousa et al. 2024, case study 2).
+# Build the benchmark inputs from GSE279741 (Sousa et al. 2024, Cell Reports).
 #
 # Input : the 8 per-sample Cell Ranger matrices from GEO (GSE279741_RAW.tar, unpacked), i.e.
 #         GSM*_{barcodes,features,matrix}.{tsv,mtx}.gz

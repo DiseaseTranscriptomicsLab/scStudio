@@ -15,7 +15,7 @@
 
 set -u
 rds=$1; label=$2; dea_timeout=${3:-1800}
-LOCAL_DIR=${LOCAL_DIR:-/Users/marta/Desktop/re-revision/benchmark/local}
+LOCAL_DIR=${LOCAL_DIR:-$PWD/local}
 mkdir -p "$LOCAL_DIR"/{tokens,public_datasets,session_data} results
 PLATFORM=linux/amd64                     # the images are amd64-only; Apple silicon runs them under emulation
 img() { case $1 in             # same images as the server, except DEA (see below)

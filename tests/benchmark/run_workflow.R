@@ -1,5 +1,5 @@
 # Run a full scStudio workflow through a real (headless) Chrome and log when each step starts
-# and ends, for the runtime benchmark (reviewer comment 1).
+# and ends, for the runtime and memory benchmark.
 #
 #   import (Data) -> [QC gene filter (Quality control), with --qc_min_cells] -> scran normalization (Normalization) -> variable genes + PCA + UMAP
 #   (Dimensionality reduction) -> graph clustering (Clustering) -> differential expression

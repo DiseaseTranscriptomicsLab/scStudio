@@ -1,55 +1,112 @@
 # scStudio runtime and memory benchmark
 
 Measures how long each step of a standard scStudio workflow takes, and how much memory it
-uses, at increasing numbers of cells, on the public deployment
-(https://compbio.imm.medicina.ulisboa.pt/app/scStudio).
+uses, at increasing numbers of cells. It was run on the public deployment
+(https://compbio.imm.medicina.ulisboa.pt/app/scStudio) and on a laptop with Docker Desktop.
 
 ## Data
 
-GSE279741 (Sousa et al. 2024, Cell Reports; case study 2): 8 samples of mouse skeletal-muscle
-immune cells, 65,006 cells x 32,285 genes (Cell Ranger filtered matrices from GEO).
-`build_subsets.R` makes nested random subsets of 5k, 10k, 20k and 40k cells, stratified by
-sample, with a fixed seed, plus the full dataset, saved as Seurat objects of raw counts.
-QC filtering is not applied.
+GSE279741 (Sousa et al. 2024, Cell Reports): 8 samples of mouse skeletal-muscle immune cells,
+65,006 cells x 32,285 genes (Cell Ranger filtered matrices from GEO). `build_subsets.R` makes
+nested random subsets of 1k, 2.5k, 5k, 10k, 15k, 20k, 25k, 30k, 40k and 50k cells, stratified
+by sample, with a fixed seed (20261223), plus the full dataset. Each is saved as a Seurat
+object of raw counts.
+
+| Cells | Genes detected | Upload file |
+|---|---|---|
+| 1,000 | 19,290 | 3 MB |
+| 2,500 | 21,229 | 6 MB |
+| 5,000 | 22,638 | 29 MB |
+| 10,000 | 23,878 | 57 MB |
+| 15,000 | 24,640 | 38 MB (xz) |
+| 20,000 | 25,164 | 50 MB (xz) |
+| 25,000 | 25,581 | 63 MB |
 
 ## Workflow and parameters (scStudio defaults)
 
 | Step | Module | Settings |
 |---|---|---|
 | upload, import, add samples | Data | Seurat .rds upload |
+| gene filter (25k run only) | Quality control | keep genes detected in more than 5% of cells (1,250 cells): 8,851 genes kept |
 | scran | Normalization | scran |
-| hvg | Dimensionality reduction | scran modelGeneVar; subset = top 1,000 genes with p <= 0.05 (can be fewer than 1,000) |
+| hvg | Dimensionality reduction | scran modelGeneVar; top 1,000 genes with p <= 0.05 (can be fewer than 1,000) |
 | pca | Dimensionality reduction | 100 PCs on the hvg subset, no scaling |
 | umap | Dimensionality reduction | first 25 PCs |
 | clustering | Clustering | Seurat graph-based, first 25 PCs, resolutions 0.1 to 2 |
 | dea | DEA | MAST, aged vs young |
 | sct | Normalization | SCTransform, run last so its extra matrix does not enlarge the other steps |
 
+Cell QC filtering is not applied, so every run keeps all its cells.
+
+## Results
+
+Time / peak memory (GiB) of the container running each step. Server = public deployment;
+Laptop = Docker Desktop with 6 GB of memory.
+
+| Step | Server 5k | Server 10k | Server 15k | Server 20k | Server 25k (gene filter) | Laptop 1k | Laptop 2.5k | Laptop 5k |
+|---|---|---|---|---|---|---|---|---|
+| upload | 2 s / 0.7 | 2 s / 1.2 | 2 s / 1.2 | 3 s / 0.5 | 3 s / 0.7 | 1 s / 0.6 | 1 s / 0.9 | 1 s / 1.0 |
+| import | 4 s / 1.0 | 8 s / 1.7 | 12 s / 2.2 | 16 s / 2.4 | 20 s / 3.0 | 2 s / 0.6 | 2 s / 0.9 | 4 s / 1.0 |
+| add samples | 14 s / 1.0 | 24 s / 1.7 | 34 s / 2.2 | 46 s / 3.1 | 58 s / 3.1 | 2 s / 0.6 | 4 s / 0.9 | 10 s / 1.0 |
+| gene filter | – | – | – | – | 56 s / 3.0 | – | – | – |
+| scran | 1.6 min / 5.1 | 3.7 min / 9.2 | 7.2 min / 13.4 | 9.9 min / 18.5 | 10.9 min / 10.2 | 18 s / 1.6 | 44 s / 2.9 | 1.5 min / 5.2 |
+| hvg | 64 s / 1.9 | 76 s / 3.0 | 85 s / 4.1 | 93 s / 5.4 | 28 s / 3.2 | 25 s / 1.7 | 27 s / 2.1 | 36 s / 3.3 |
+| pca | 8 s / 2.8 | 34 s / 5.0 | 41 s / 7.2 | 43 s / 10.9 | 34 s / 5.6 | 11 s / 1.8 | 25 s / 2.1 | 26 s / 3.7 |
+| umap | 25 s / 3.5 | 39 s / 5.5 | 37 s / 7.7 | 45 s / 9.8 | 47 s / 5.6 | 8 s / 2.0 | 11 s / 2.4 | 22 s / 3.7 |
+| clustering | 28 s / 4.4 | 64 s / 8.2 | 1.9 min / 11.0 | 2.8 min / 15.5 | 3.5 min / 8.1 | 6 s / 1.6 | 12 s / 2.6 | 22 s / 4.4 |
+| dea (MAST) | 15.5 min / 10.4 | 30.6 min / 20.5 | 44.4 min / 31.1 | 58.1 min / 42.2 | 23.3 min / 23.5 | 5.8 min / 3.3 | 13.3 min / 5.1 | needs > 6 GB |
+| sct | 2.2 min / 7.5 | 3.4 min / 14.9 | 4.7 min / 22.8 | 5.9 min / 29.9 | 4.6 min / 15.7 | 32 s / 2.1 | 1.2 min / 4.5 | needs > 6 GB |
+
+Exact values, including the number of memory readings behind each peak, are in
+`results/step_memory_<run>.csv`.
+
+### Practical guidance
+
+- Memory grows roughly linearly with the number of cells. Differential expression with MAST
+  is the most demanding step, at about 2.1 GiB per 1,000 cells.
+- Filtering out rarely detected genes before normalization (QC module, Genes tab) reduces
+  memory: at 25k cells, keeping genes detected in more than 5% of cells (8,851 genes) used
+  less memory from normalization onwards than the unfiltered 20k run.
+- On a laptop, 6 GB of Docker memory runs the whole workflow at 2,500 cells. At 5,000 cells,
+  MAST and SCTransform need more than 6 GB. Allow at least 12 GB for 5,000 cells and at least
+  22 GB for 10,000 cells with all steps.
+- The public server accepts uploads of at least 63 MB; a 114 MB file was rejected. Saving the
+  Seurat object with `saveRDS(obj, file, compress = "xz")` makes it about half the size.
+
 ## How it is measured
 
 - **Time:** `run_workflow.R` drives the app in headless Chrome and logs when each step starts
   (button click) and when its result appears (`results/steps.csv`).
-- **Memory:** a logger on the server records `docker stats` for every scStudio container about
-  every 6 seconds (`SERVER_MEMORY_LOGGING.md`).
+- **Memory:** on the server, a logger records `docker stats` for every scStudio container about
+  every 6 seconds (`SERVER_MEMORY_LOGGING.md`). On the laptop, `run_local.sh` runs one module
+  container at a time and logs it the same way.
 - `merge_memory.R` combines the two into one row per step (`results/step_memory_<run>.csv`).
   The columns are described at the top of that script.
 - PCA, UMAP and DEA run as background jobs that the app checks for only every 30 s, so their
-  times come from the server's CPU log (`cpu_seconds`), not the browser.
+  times come from the container's CPU log (`cpu_seconds`), not the browser.
 - Steps with fewer than about 10 memory readings (`samples`) are short compared with the
   sampling interval; their peak memory is a lower bound.
+
+## Hardware and software
+
+| | Server | Laptop |
+|---|---|---|
+| CPU | 2x Intel Xeon E5-2630 v4 (16 cores) | Apple M1 (8 cores) |
+| Memory | 62 GB, no swap | 8 GB; Docker Desktop limited to 6 GB and 8 CPUs |
+| Docker | 20.10.17, with ShinyProxy 2.6.1 | Docker Desktop 29.10.2; images (linux/amd64) run under Rosetta emulation |
+| Limits | no per-container memory or CPU limits | one module container at a time |
+
+Image versions are in `../../environment/scstudio_images.csv`.
 
 ## Files
 
 | File | Contents |
 |---|---|
 | `build_subsets.R` | builds the input subsets from the GEO matrices |
-| `run_workflow.R` | runs the workflow in the browser, writes `results/steps.csv`, `results/workflow_tokens.csv` |
-| `merge_memory.R` | joins step times with the server memory log |
+| `prefilter_genes.R` | applies the 5% gene filter before upload, for runs above 25k cells |
+| `run_workflow.R` | runs the workflow in the browser (`--server=` for a local deployment, `--qc_min_cells=` for the gene filter); writes `results/steps.csv` and `results/workflow_tokens.csv` |
+| `run_local.sh` | runs the workflow against local Docker containers and logs their memory |
+| `merge_memory.R` | joins step times with the memory log |
 | `SERVER_MEMORY_LOGGING.md` | commands run on the server (host details, memory logger, image versions) |
 | `server_image_versions.csv` | R and key package versions in each image the server runs |
-| `results/workflow_tokens.csv` | session token of every run; sessions are kept on the server |
-
-## Server
-
-2x Intel Xeon E5-2630 v4 (16 cores), 62 GB RAM, no swap, Docker 20.10.17, ShinyProxy 2.6.1,
-no per-container memory or CPU limits.
+| `results/workflow_tokens.csv` | session token of every run; the server sessions are kept and can be opened with their token |
