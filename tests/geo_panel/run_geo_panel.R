@@ -123,7 +123,7 @@ for (gse in ids) {
         write.csv(df, file.path("results", paste0(gse, "_samples.csv")), row.names = FALSE)
       }
     }
-    meta_cols <- unlist(js(b, options_js("subsetMetadata")))
+    meta_cols <- as.character(unlist(js(b, options_js("subsetMetadata"))))
     writeLines(meta_cols, file.path("results", paste0(gse, "_metadata_columns.txt")))
     # metadata preview (first rows) and the number of cells it covers ("Showing 1 to 5 of N entries")
     mp <- js(b, table_js("metadata_preview"))
