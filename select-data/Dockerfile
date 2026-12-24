@@ -15,6 +15,9 @@ RUN apt-get install -y libgeos-dev
 
 RUN apt-get install -y libglpk40 libglpk-dev
 
+# HDF5 library, needed by hdf5r to read 10x .h5 files (workflow 3)
+RUN apt-get install -y libhdf5-dev
+
 
 # Install R packages
 RUN R -e 'install.packages("data.table", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
@@ -29,6 +32,7 @@ RUN R -e 'install.packages("shinythemes", repos="https://packagemanager.rstudio.
 RUN R -e 'install.packages("stringi", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 RUN R -e 'install.packages("stringr", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 RUN R -e 'install.packages("vroom", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
+RUN R -e 'install.packages("hdf5r", repos="https://packagemanager.rstudio.com/cran/__linux__/focal/2023-04-20")'
 
 RUN R -e 'install.packages("BiocManager")'
 

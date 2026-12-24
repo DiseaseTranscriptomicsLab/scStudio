@@ -1,0 +1,326 @@
+GSE315315	88	h5	csv:1 h5:2
+GSE312486	247	mtx	tar:1  mtx:6 tsv:12
+GSE309398	1	table	csv:1
+GSE309400	343	h5	tar:1  h5:8
+GSE305874	82	other(tar:1  rds:1)	tar:1  rds:1
+GSE302453	127	mtx	tar:1  mtx:2 tsv:4
+GSE305528	274	table	tsv:2 xlsx:1
+GSE301348	341	mtx	h5ad:1 tar:1  mtx:10 tsv:20
+GSE301585	15	table	csv:1 rds:1
+GSE298251	377	other(tar:1  tar:4)	tar:1  tar:4
+GSE297575	231	mtx	tar:1  mtx:2 tsv:4
+GSE293936	12	other()	
+GSE289721	591	mtx	csv:1 tar:1  mtx:4 tsv:8
+GSE293951	450	mtx	tar:1  mtx:6 tsv:12
+GSE288095	298	mtx	tar:1  mtx:4 tsv:8
+GSE285329	167	mtx	tar:1  mtx:6 tsv:12
+GSE292981	379	mtx	tar:1  csv:1 mtx:2 tsv:4 txt:1
+GSE288449	181	mtx	tar:1  mtx:1 tsv:2
+GSE285199	507	other(tar:1  tar:6)	tar:1  tar:6
+GSE285339	211	other(tar:1  tar:4)	tar:1  tar:4
+GSE283380	47	mtx	mtx:1 tsv:2
+GSE283911	321	mtx	tar:1  mtx:6 tsv:12
+GSE281944	459	mtx	tar:1  mtx:2 tsv:4
+GSE281496	4	table	txt:1
+GSE283905	179	h5	tar:1  h5:8
+GSE276131	117	other(tar:1)	tar:1
+GSE280149	572	table	tsv:1
+GSE275967	129	mtx	csv:4 mtx:2 tsv:4
+GSE276106	499	mtx	tar:1  mtx:6 tsv:12
+GSE275095	274	other(tar:1)	tar:1
+GSE275096	97	table	csv:4 tar:1  txt:35
+GSE275714	82	mtx	tar:1 tsv:2  csv:2 mtx:2 tsv:4
+GSE275466	441	mtx	tar:1  mtx:6 tsv:12
+GSE272757	7	table	txt:1
+GSE271473	1	table	txt:1
+GSE272758	194	h5	tar:1  h5:4
+GSE271475	211	mtx	tar:1  mtx:2 tsv:4
+GSE274585	279	mtx	tar:1  mtx:2 tsv:4
+GSE270767	34	mtx	tar:1  mtx:1 tsv:2
+GSE262395	376	other(tar:1)	tar:1
+GSE266155	211	other(tar:1)	tar:1
+GSE255989	211	table	tar:1  tar:4 txt:4
+GSE251652	5	table	txt:2
+GSE260600	2	table	tsv:1
+GSE234702	298	other(tar:1  tar:7)	tar:1  tar:7
+GSE220671	9	table	csv:2
+GSE214770	49	other(tar:1)	tar:1
+GSE216772	441	h5	tar:1 txt:1  h5:4
+GSE216773	436	table	tar:1 txt:1
+GSE214762	213	other(tar:1)	tar:1
+GSE241083	479	other(tar:1)	tar:1
+GSE301367	241	other(tar:1  rds:1)	tar:1  rds:1
+GSE300387	537	other(tar:1)	tar:1
+GSE289089	338	mtx	tar:1  mtx:4 tsv:8
+GSE292026	110	table	tsv:2
+GSE285487	577	mtx	tar:1  mtx:4 tsv:8
+GSE310909	90	mtx	tar:1  mtx:1 tsv:2
+GSE314453	220	mtx	tar:1  mtx:2 tsv:4
+GSE260975	108	h5	tar:1  h5:4
+GSE285047	140	other(rds:1 tar:1)	rds:1 tar:1
+GSE296435	444	mtx	tar:1  mtx:4 tsv:8
+GSE314298	73	mtx	tar:1  mtx:2 tsv:4
+GSE311598	212	mtx	tar:1  mtx:2 tsv:4
+GSE295783	37	h5	tar:1  h5:1
+GSE308993	353	other(tar:1)	tar:1
+GSE295782	109	h5	tar:1  h5:2
+GSE275091	2	other(tar:1)	tar:1
+GSE284541	58	mtx	tar:1  mtx:1 tsv:2
+GSE271592	210	mtx	tar:1  mtx:5 tsv:10
+GSE275133	12	table	tar:1  txt:4
+GSE271590	2	table	tsv:1
+GSE271316	595	mtx	tar:1  mtx:4 tsv:8
+GSE302528	125	other(tar:1)	tar:1
+GSE291126	516	h5	csv:1 rds:1 tar:1  h5:2
+GSE312764	6	table	xlsx:1
+GSE303450	321	mtx	tar:1  mtx:4 tsv:8
+GSE313958	1	table	tar:1  txt:6
+GSE299811	39	mtx	mtx:1 tsv:2
+GSE307681	1	table	tsv:1
+GSE254398	1	table	tsv:1
+GSE264295	1	table	txt:1
+GSE260493	135	table	tar:1  csv:6
+GSE260490	74	table	tar:1  csv:2
+GSE213133	375	table	tar:1  tsv:3 txt:2
+GSE213132	241	table	tar:1  tsv:1 txt:2
+GSE151700	134	table	tar:1  tsv:2
+GSE262024	289	mtx	tar:1  mtx:2 tsv:6
+GSE219271	136	mtx	tar:1  mtx:2 tsv:4
+GSE261494	164	mtx	tar:1  mtx:12 tsv:24
+GSE286228	69	mtx	tar:1  mtx:2 tsv:4
+GSE243665	256	mtx	csv:1 mtx:8 tsv:16
+GSE235508	25	table	txt:1
+GSE248775	203	mtx	mtx:1 tar:1 tsv:2  mtx:3 tsv:6
+GSE230849	25	mtx	tar:1  mtx:4 tsv:8
+GSE247072	497	mtx	tar:1  mtx:6 tsv:12
+GSE248761	42	table	tar:1 xlsx:3  txt:12
+GSE248857	33	table	tar:1  txt:12
+GSE247380	34	mtx	tar:1  mtx:3 tsv:6
+GSE248856	66	h5	csv:4 h5:4 txt:1
+GSE248717	7	table	tar:1  txt:10
+GSE242537	1	table	tar:1  txt:1
+GSE239717	6	table	txt:4
+GSE234090	415	mtx	tar:1  mtx:3 tsv:6
+GSE242343	129	mtx	tar:1 tsv:2  mtx:4 tsv:8
+GSE233623	227	h5	tar:1  h5:15
+GSE233512	145	mtx	tar:1  csv:4 mtx:4 tsv:8
+GSE233511	367	mtx	tar:1  mtx:6 tsv:12
+GSE206782	24	h5	tar:1  h5:4
+GSE197461	236	mtx	tar:1  csv:8 mtx:8 tsv:16
+GSE221653	11	table	tar:1  csv:4
+GSE155409	101	table	tar:1  txt:16
+GSE216886	53	mtx	tar:1  mtx:2 tsv:4
+GSE143921	21	table	tar:1  csv:12
+GSE246030	41	table	tar:1  txt:2
+GSE241505	17	table	csv:1
+GSE221375	143	other(tar:1)	tar:1
+GSE241417	221	h5	tar:1  h5:18
+GSE161126	2	table	tar:1  txt:12
+GSE248905	395	mtx	tar:1  mtx:16 tsv:32
+GSE214308	229	mtx	tar:1  mtx:2 tsv:4
+GSE244330	176	mtx	tar:1  h5:2 mtx:2 tsv:4
+GSE223923	213	mtx	tar:1  mtx:4 tsv:8
+GSE244661	95	mtx	tar:1  mtx:2 tsv:4
+GSE234963	397	table	tar:1  csv:48
+GSE248549	422	mtx	tar:1  csv:3 mtx:5 tsv:10
+GSE207356	238	mtx	tar:1  mtx:3 tsv:6
+GSE237528	131	mtx	tar:1  mtx:2 tsv:4
+GSE217328	106	mtx	tar:1  mtx:3 tsv:6
+GSE248115	40	mtx	csv:1 tar:1  csv:3 mtx:1
+GSE226557	241	mtx	tar:1  mtx:12 tsv:24
+GSE244921	278	mtx	tar:1  mtx:2 tsv:4
+GSE213496	118	mtx	mtx:1 tsv:2
+GSE200567	558	mtx	csv:1 tar:1  mtx:24 tsv:48
+GSE196766	344	h5	tar:1  h5:14
+GSE248684	533	mtx	tar:1  mtx:8 tsv:16
+GSE162791	378	mtx	csv:3 tar:1  mtx:2 tsv:4
+GSE241145	22	mtx	tar:1 tsv:1  mtx:2 tsv:2
+GSE237173	367	h5	tar:1  h5:2
+GSE248394	516	mtx	tar:1  mtx:10 tsv:20
+GSE248247	3	mtx	tar:1  mtx:2 tsv:4
+GSE248395	516	mtx	tar:1  mtx:10 tsv:20
+GSE168333	189	other(tar:1  tar:2)	tar:1  tar:2
+GSE240057	11	table	txt:2
+GSE248415	26	h5	tar:1  h5:2
+GSE247415	4	table	csv:1
+GSE247600	68	table	tar:1 tsv:2  csv:16
+GSE248003	191	mtx	tar:1  mtx:2 tsv:4
+GSE221395	66	table	tar:1  csv:2 tar:2
+GSE247313	143	mtx	tar:1  mtx:2 tsv:4
+GSE231651	154	mtx	tar:1  mtx:2 tsv:4
+GSE231653	154	mtx	tar:1  mtx:2 tsv:4
+GSE247224	494	mtx	tar:1  mtx:4 tsv:8
+GSE244234	402	mtx	tar:1  mtx:6 tsv:12
+GSE247974	158	mtx	tar:1 txt:1  mtx:3 tsv:6
+GSE233359	124	mtx	tar:1 tsv:1  mtx:3 tsv:6
+GSE236099	55	h5	csv:2 h5:6
+GSE232568	59	mtx	tar:1  mtx:2 tsv:4
+GSE233357	30	mtx	tar:1 tsv:1  mtx:2 tsv:4
+GSE233084	146	mtx	tar:1  mtx:2 tsv:4
+GSE206123	281	h5	tar:1  csv:1 h5:12
+GSE218294	1	table	txt:1
+GSE218299	204	mtx	tar:1  mtx:12 tsv:24
+GSE218295	1	table	txt:1
+GSE181169	59	mtx	tar:1  mtx:3 tsv:6
+GSE181168	215	mtx	tar:1  mtx:1 tsv:2 zip:2
+GSE119911	136	table	tar:1 txt:1 xlsx:1  txt:106
+GSE218298	1	table	txt:1
+GSE110009	91	table	tar:1 txt:2  txt:76
+GSE209908	47	mtx	tar:1  mtx:2 tsv:4
+GSE247582	202	mtx	tar:2  csv:6 mtx:3 tsv:6
+GSE135013	41	table	csv:1 tar:1  csv:2
+GSE202096	116	mtx	tar:1  mtx:2 tsv:4
+GSE201772	1	mtx	csv:1 mtx:1 tsv:2
+GSE184257	355	mtx	tar:1  mtx:11 tsv:22
+GSE209702	412	mtx	csv:1 tar:1 xlsx:1  mtx:9 tsv:18
+GSE209623	12	table	tar:1  csv:4
+GSE209565	6	table	csv:2
+GSE208710	527	mtx	tar:1  mtx:3 tsv:6
+GSE246845	35	mtx	csv:1 tar:1 txt:1  mtx:1 tsv:2
+GSE208224	89	mtx	csv:1 tar:1 tsv:3  mtx:2 tsv:4
+GSE199025	1	table	csv:1
+GSE193421	93	table	tar:1 xlsx:1  csv:23
+GSE189286	100	table	csv:2 tar:1  tar:2
+GSE189285	300	table	csv:2 tar:1  tar:4
+GSE166855	6	other(tar:1 zip:1  zip:5)	tar:1 zip:1  zip:5
+GSE209575	506	table	tar:1  csv:14
+GSE209574	113	table	tar:1  csv:8
+GSE209573	277	table	tar:1  csv:3
+GSE209571	116	table	tar:1  csv:3
+GSE166386	23	table	tsv:2
+GSE138189	19	table	txt:1
+GSE138190	6	table	txt:1
+GSE208766	283	mtx	tar:1  mtx:4 tsv:8
+GSE134840	6	table	tar:1  txt:6
+GSE208629	239	other(tar:1)	tar:1
+GSE208625	493	mtx	mtx:4 tsv:8
+GSE207946	107	mtx	tar:1  mtx:2 tsv:4
+GSE196347	104	h5	tar:1 txt:2  h5:7
+GSE193746	181	other(tar:1  tar:4)	tar:1  tar:4
+GSE208418	162	table	tar:1  txt:76
+GSE208337	573	mtx	tar:1  csv:70 mtx:35 tsv:70
+GSE197853	210	table	csv:2 tar:2 txt:1
+GSE197441	206	table	csv:2 tar:2
+GSE195754	160	mtx	tar:1  mtx:2 tsv:4
+GSE184405	3	table	tar:1  csv:4
+GSE168351	506	table	txt:2
+GSE208317	72	mtx	tar:1  mtx:2 tsv:4
+GSE197956	110	mtx	tar:1  mtx:6 tsv:12 txt:10
+GSE197955	107	mtx	tar:1  mtx:6 tsv:12
+GSE197954	3	table	tar:1  txt:10
+GSE196817	88	h5	tar:1  h5:3
+GSE196801	88	h5	tar:1  h5:5
+GSE193416	171	other(tar:1  tar:6)	tar:1  tar:6
+GSE153855	379	table	tar:1 txt:3
+GSE206449	140	mtx	tar:1  mtx:2 tsv:4
+GSE200979	6	table	csv:3
+GSE190075	129	mtx	tar:1  mtx:8 tsv:16
+GSE201523	43	mtx	tar:1  mtx:2 tsv:4
+GSE183042	36	table	tar:1  txt:3
+GSE200843	360	mtx	tar:1  mtx:7 tsv:14
+GSE205016	155	mtx	tar:1  mtx:3 tsv:6
+GSE208108	90	h5	tar:1  h5:8
+GSE186052	12	table	tar:1 xlsx:2  tsv:7
+GSE208162	514	mtx	tar:1  mtx:4 tsv:8
+GSE180963	88	other(tar:1  tar:2)	tar:1  tar:2
+GSE207993	593	mtx	tar:1  mtx:4 tsv:8
+GSE207985	24	mtx	tar:1  mtx:1 tsv:2
+GSE207749	13	table	tar:1  txt:3
+GSE207708	145	h5	tar:1  h5:4
+GSE195964	177	table	tar:1 txt:6  txt:10
+GSE180416	147	mtx	tar:1  mtx:2 tsv:4
+GSE180149	58	table	tar:1  txt:5
+GSE180139	52	table	tar:1  txt:3
+GSE180140	6	table	tar:1  txt:2
+GSE208222	70	mtx	tar:1  mtx:2 tsv:4
+GSE205439	76	h5	tar:1  h5:4
+GSE196176	15	table	tar:1  csv:1 txt:1
+GSE199226	52	mtx	tar:1  mtx:2 tsv:4
+GSE164970	325	table	txt:1
+GSE164969	69	table	txt:1
+GSE207768	269	mtx	tar:1  mtx:9 tsv:23
+GSE207766	268	mtx	tar:1  mtx:9 tsv:18
+GSE207765	1	table	tar:1  tsv:5
+GSE202760	4	table	tsv:1
+GSE158454	191	mtx	tar:1  mtx:2 tsv:4
+GSE154879	59	h5	tar:1  h5:4
+GSE146981	258	h5	tar:1  h5:28
+GSE158378	181	table	tar:1  txt:2
+GSE158349	101	mtx	tar:1  mtx:2 tsv:4
+GSE146855	75	mtx	tar:1  h5:1 mtx:1 tsv:2
+GSE145266	1	table	txt:1
+GSE145267	9	table	tar:1  csv:2
+GSE138833	124	table	tar:1  tar:2 txt:5
+GSE158278	93	mtx	tar:1  csv:2 mtx:2 tsv:4
+GSE157281	43	table	txt:2
+GSE122529	504	table	tar:1  txt:4
+GSE155226	353	mtx	tar:1  mtx:19 tsv:38
+GSE153647	6	table	tar:1  txt:1
+GSE137950	3	table	tar:1  txt:2
+GSE148020	295	other(tar:1  tar:6)	tar:1  tar:6
+GSE137795	6	other()	
+GSE158241	37	table	tar:1  txt:6
+GSE142653	27	table	csv:2 txt:1 xlsx:1
+GSE158234	46	mtx	tar:1  mtx:4 tsv:8
+GSE139565	32	table	csv:4
+GSE158175	39	table	csv:2
+GSE158140	2	table	txt:1
+GSE158109	26	table	tsv:2 txt:1
+GSE158130	7	table	txt:2
+GSE158094	89	mtx	csv:1 tar:1 txt:1  mtx:7 tsv:14
+GSE151877	19	table	tar:1  csv:2
+GSE151876	19	table	tar:1  csv:2
+GSE147487	4	table	txt:1
+GSE158016	31	table	tar:1  txt:8
+GSE158003	20	table	tar:1  txt:144
+GSE158004	39	h5	tar:1  h5:1 txt:151
+GSE158001	1	table	tar:1  txt:6
+GSE158002	18	h5	tar:1  h5:1 txt:1
+GSE155182	302	other(h5ad:4)	h5ad:4
+GSE151902	66	table	txt:3
+GSE150692	56	table	tar:1  txt:9
+GSE157890	245	table	tar:1  txt:9
+GSE157889	40	table	tar:1  txt:3
+GSE136679	235	table	txt:2
+GSE141811	2	table	txt:4
+GSE157829	117	mtx	tar:1  mtx:7 tsv:14
+GSE157771	396	mtx	tar:1 txt:4  mtx:4 tsv:8
+GSE157772	396	mtx	tar:1  mtx:4 tsv:8
+GSE119861	163	mtx	tar:1  mtx:14 tsv:28
+GSE146639	45	mtx	csv:1 tar:1  mtx:2 tsv:4 txt:187
+GSE128525	154	table	txt:2
+GSE157653	572	other(tar:2  tar:6)	tar:2  tar:6
+GSE157591	40	table	csv:1
+GSE153568	164	mtx	tar:1  mtx:2 tsv:4
+GSE152866	19	table	csv:11 tar:1  tar:4
+GSE150305	6	table	tar:1  csv:26
+GSE149452	13	h5	h5:2
+GSE140968	32	h5	tar:1  h5:2
+GSE140812	24	h5	tar:1  h5:2
+GSE150263	20	h5	tar:1  h5:2
+GSE157410	242	other()	
+GSE154692	48	table	txt:3
+GSE149813	65	mtx	tar:1  mtx:4 tsv:8
+GSE147415	128	mtx	tar:1  mtx:2 tsv:4
+GSE157362	575	mtx	tar:1  mtx:4 tsv:8
+GSE137908	99	table	tar:1  tsv:576
+GSE154973	88	h5	tar:1  h5:4
+GSE157157	230	mtx	tar:1  mtx:12 tsv:24
+GSE152014	440	other(tar:1  tar:6)	tar:1  tar:6
+GSE144090	25	mtx	tar:1  mtx:1 tsv:2
+GSE138835	24	mtx	tar:1  mtx:1 tsv:2
+GSE137829	77	table	tar:1  txt:6
+GSE139819	82	h5	tar:1  csv:30 h5:4
+GSE139534	79	h5	tar:1  h5:4
+GSE157072	2	table	txt:1
+GSE133028	293	table	tar:1  csv:38 txt:60
+GSE156988	30	table	tar:1 txt:1  txt:12
+GSE148866	10	table	txt:2
+GSE124885	299	table	csv:4 tar:2
+GSE152841	97	table	txt:7
+GSE136610	36	table	tar:1  txt:237
+GSE156776	136	mtx	tar:1  mtx:14 tsv:8 txt:20
+GSE151117	235	mtx	tar:1  mtx:6 tsv:12
+GSE156734	217	table	csv:3
+GSE148963	70	mtx	tar:1  mtx:3 tsv:6
+GSE145086	264	mtx	tar:1  mtx:9 tsv:18

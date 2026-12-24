@@ -1,0 +1,6 @@
+== GSE84133
+  load: ok in 220 s, 6 datasets; 
+  add samples: FAILED in 801 s; merged matrix (genes x cells) NA x NA; app session disconnected
+== GSE85241
+Error: Data module did not load
+Execution halted

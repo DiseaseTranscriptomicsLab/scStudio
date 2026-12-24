@@ -1,0 +1,14 @@
+title
+geo_accession
+source_name_ch1
+organism_ch1
+characteristics_ch1
+characteristics_ch1.1
+characteristics_ch1.2
+instrument_model
+disease stage:ch1
+subsite:ch1
+orig.ident
+dataset
+barcodes
+cell_id
