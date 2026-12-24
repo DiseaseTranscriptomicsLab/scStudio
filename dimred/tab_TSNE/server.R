@@ -4,6 +4,7 @@
 
  getTSNE <- function(mat, subset_row, perplexity, token, session_obj, ID){
  
+  set.seed(42)  # fixed seed: the same inputs give the same embedding
   tsne <- scater::calculateTSNE(x = mat,
                   ncomponents = 3, 
                   subset_row = subset_row,

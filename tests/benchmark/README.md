@@ -73,6 +73,25 @@ Exact values, including the number of memory readings behind each peak, are in
 - The public server accepts uploads of at least 63 MB; a 114 MB file was rejected. Saving the
   Seurat object with `saveRDS(obj, file, compress = "xz")` makes it about half the size.
 
+## Reproducibility
+
+The 2,500-cell workflow was run twice from the same input file on the same laptop. Sessions
+`4s2zwmd67r` and `8yjpydhe3e` were compared cell by cell, matching cells by barcode
+(`compare_sessions.R`; result in `results/reproducibility_2.5k_local_r1_vs_r2.csv`).
+
+| Result | Run 1 vs run 2 |
+|---|---|
+| Raw, scran and SCTransform matrices | identical (largest difference 0) |
+| Highly variable genes | 666 of 666 shared |
+| PCA, PCs 1-25 | identical |
+| Graph clustering, 20 resolutions (0.1-2) | identical (adjusted Rand index 1 at every resolution) |
+| MAST differential expression, 15,715 genes | identical p-values and fold changes; 5,303 genes at FDR < 0.05 in both |
+| UMAP | different layout (mean overlap of 15 nearest neighbours 0.39) |
+
+UMAP and t-SNE ran without a fixed seed. They now use `set.seed(42)` (`dimred/tab_UMAP/server.R`,
+`dimred/tab_TSNE/server.R`), and with that seed scater's UMAP and t-SNE give identical output on
+repeated runs in the dimred image.
+
 ## How it is measured
 
 - **Time:** `run_workflow.R` drives the app in headless Chrome and logs when each step starts
@@ -107,6 +126,7 @@ Image versions are in `../../environment/scstudio_images.csv`.
 | `run_workflow.R` | runs the workflow in the browser (`--server=` for a local deployment, `--qc_min_cells=` for the gene filter); writes `results/steps.csv` and `results/workflow_tokens.csv` |
 | `run_local.sh` | runs the workflow against local Docker containers and logs their memory |
 | `merge_memory.R` | joins step times with the memory log |
+| `compare_sessions.R` | compares two sessions from the same input: matrices, HVGs, PCA, UMAP, clusters (adjusted Rand index), DE results |
 | `SERVER_MEMORY_LOGGING.md` | commands run on the server (host details, memory logger, image versions) |
 | `server_image_versions.csv` | R and key package versions in each image the server runs |
 | `results/workflow_tokens.csv` | session token of every run; the server sessions are kept and can be opened with their token |
