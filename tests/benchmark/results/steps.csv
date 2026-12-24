@@ -162,3 +162,8 @@
 "run_30k_hvg3000_r1","GSE279741_30000cells_hvg3000.rds","clustering","CLUSTER","fj3ilz7i8x","2026-12-24T16:56:39.431Z","2026-12-24T17:01:34.402Z",295,"ok"," "
 "run_30k_hvg3000_r1","GSE279741_30000cells_hvg3000.rds","dea","DEA","fj3ilz7i8x","2026-12-24T17:02:09.530Z","2026-12-24T17:15:00.192Z",770.7,"ok"," New DEA available."
 "run_30k_hvg3000_r1","GSE279741_30000cells_hvg3000.rds","sct","NORM","fj3ilz7i8x","2026-12-24T17:15:32.218Z","2026-12-24T17:17:26.672Z",114.5,"ok"," "
+"seed_1k_server_r1","GSE279741_1000cells.rds","upload","DATA","jxqxn5l11w","2026-12-24T18:05:25.370Z","2026-12-24T18:05:26.416Z",1,"ok",""
+"seed_1k_server_r1","GSE279741_1000cells.rds","import","DATA","jxqxn5l11w","2026-12-24T18:05:26.429Z","2026-12-24T18:05:28.439Z",2,"ok"," Successfully uploaded data."
+"seed_1k_server_r1","GSE279741_1000cells.rds","add_samples","DATA","jxqxn5l11w","2026-12-24T18:05:29.067Z","2026-12-24T18:05:33.087Z",4,"ok"," Dataset ready for analysis."
+"seed_1k_server_r1","GSE279741_1000cells.rds","scran","NORM","jxqxn5l11w","2026-12-24T18:06:03.344Z","2026-12-24T18:06:23.401Z",20.1,"ok"," "
+"seed_1k_server_r1","GSE279741_1000cells.rds","hvg","DIMRED","jxqxn5l11w","2026-12-24T18:06:51.445Z","2026-12-24T18:07:37.150Z",45.7,"ok"," New subset of features available."

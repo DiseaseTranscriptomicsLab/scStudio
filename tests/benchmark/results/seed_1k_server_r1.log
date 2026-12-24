@@ -1,0 +1,8 @@
+== seed_1k_server_r1 (GSE279741_1000cells.rds)
+  upload      ok           1.0s  
+  import      ok           2.0s   Successfully uploaded data.
+  add_samples ok           4.0s   Dataset ready for analysis.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  scran       ok          20.1s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  hvg         ok          45.7s   New subset of features available.
