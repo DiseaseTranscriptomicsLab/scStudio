@@ -34,6 +34,10 @@ RUN R -e 'stopifnot(requireNamespace("memuse"), requireNamespace("MAST"), requir
 # GitHub package without pulling incompatible deps
 RUN R -e 'remotes::install_github("XiaoLuo-boy/ggheatmap", dependencies=FALSE)'
 
+# Memory (GiB) that must be available before a DEA job starts (tab_DEA/server.R waits until then).
+# Override at run time, e.g. docker run -e SCSTUDIO_DEA_MIN_FREE_GB=20 ..., or with container-env in ShinyProxy.
+ENV SCSTUDIO_DEA_MIN_FREE_GB=2
+
 # Set the working directory
 WORKDIR /home/app
 
