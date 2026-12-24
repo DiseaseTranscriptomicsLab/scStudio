@@ -4,9 +4,13 @@ Four test suites check scStudio's performance, data import and interoperability 
 deployment (https://compbio.imm.medicina.ulisboa.pt/app/scStudio) and on local Docker. Each
 folder has its own README with methods, full results and instructions to rerun.
 
+Testing is ongoing: we keep adding datasets, sizes and checks, so this folder and the results
+in it are updated as new tests are run. Earlier versions of the scripts and results remain
+available in the repository history.
+
 | Folder | What it tests | Result |
 |---|---|---|
-| [`benchmark/`](benchmark/) | Runtime and peak memory of each workflow step at 1,000 to 25,000 cells | Full workflow at 20,000 cells: 81 min on the server, peak 42 GiB (MAST DEA). See the table below |
+| [`benchmark/`](benchmark/) | Runtime and peak memory of each workflow step at 1,000 cells to the full 65,006-cell dataset | Full workflow at 20,000 cells: 81 min on the server, peak 42 GiB (MAST DEA); all 65,006 cells with 3,000 variable genes: 78 min, peak 19.8 GiB. See the table below |
 | [`seurat_import/`](seurat_import/) | Import of Seurat v5 and v3/v4 objects | 4 of 4 configurations import with identical cells, genes, counts and metadata |
 | [`geo_panel/`](geo_panel/) | Automatic import of public GEO series | 257 of 311 single-cell series (83%) load automatically |
 | [`interop/`](interop/) | Conversion of an scStudio session to AnnData (`.h5ad`) | 13 of 13 checks pass; identifiers, metadata, matrices, embeddings and DE tables preserved |
@@ -29,7 +33,8 @@ peak memory of the step's container in GiB.
 | **Whole workflow** | **21.7 min** | **41.8 min** | **61.7 min** | **80.9 min** |
 
 On a laptop with 6 GB of Docker memory, the whole workflow runs at 2,500 cells in 16.6 min;
-results at 1,000 to 5,000 cells and with gene filtering at 25,000 cells are in
+results at 1,000 to 5,000 cells, with gene filtering at 25,000 cells, and with 3,000 variable genes at
+30,000 cells to the full dataset are in
 [`benchmark/`](benchmark/).
 
 ## Environment
