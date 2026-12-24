@@ -1,0 +1,36 @@
+title
+geo_accession
+source_name_ch1
+organism_ch1
+characteristics_ch1
+characteristics_ch1.1
+characteristics_ch1.2
+characteristics_ch1.3
+characteristics_ch1.4
+characteristics_ch1.5
+characteristics_ch1.6
+characteristics_ch1.7
+characteristics_ch1.8
+characteristics_ch1.9
+characteristics_ch1.10
+characteristics_ch1.11
+characteristics_ch1.12
+characteristics_ch1.13
+instrument_model
+das28:ch1
+diseasestate:ch1
+grouptime:ch1
+lai(p):ch1
+library size:ch1
+medicationra:ch1
+medicationsle:ch1
+prednisolon use:ch1
+pregnancyid:ch1
+samplegroup:ch1
+sampleID:ch1
+timepoint:ch1
+tissue:ch1
+orig.ident
+dataset
+barcodes
+cell_id

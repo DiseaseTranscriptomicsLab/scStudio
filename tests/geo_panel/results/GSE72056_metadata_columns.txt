@@ -1,0 +1,15 @@
+title
+geo_accession
+source_name_ch1
+organism_ch1
+characteristics_ch1
+characteristics_ch1.1
+description
+instrument_model
+disease state:ch1
+tumor index:ch1
+tumor-of-origin:ch1
+orig.ident
+dataset
+barcodes
+cell_id

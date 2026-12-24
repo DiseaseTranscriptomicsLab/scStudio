@@ -1,0 +1,5 @@
+"","names","number_features","number_cells"
+"1","GSM4685273_PBS_CT26_spleen_filtered_feature_bc_matrix","31053","6625"
+"2","GSM4685274_OHDA_CT26_spleen_filtered_feature_bc_matrix","31053","6955"
+"3","GSM4685275_PBS_CT26_marrow_filtered_feature_bc_matrix","31053","6288"
+"4","GSM4685276_OHDA_CT26_marrow_filtered_feature_bc_matrix","31053","7160"

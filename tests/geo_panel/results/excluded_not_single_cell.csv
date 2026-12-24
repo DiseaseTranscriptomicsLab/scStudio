@@ -1,0 +1,14 @@
+geo_id,reason
+GSE145266,bulk RNA-seq: one table of normalised counts with 6 sample columns
+GSE218294,bulk RNA-seq: exon counts with one column per replicate (HOMER annotation table)
+GSE218295,bulk RNA-seq: exon counts with one column per replicate (HOMER annotation table)
+GSE218298,bulk RNA-seq: exon counts with one column per replicate (HOMER annotation table)
+GSE158001,bulk RNA-seq: one TPM file per sample
+GSE275091,bulk RNA-seq: one exon-count file per sample
+GSE199025,bulk RNA-seq: 22 sample columns plus annotation rows
+GSE207765,pseudobulk: one count column per sample
+GSE312764,bulk RNA-seq: xlsx with 21 sample columns
+GSE313958,bulk RNA-seq: featureCounts table with one column per BAM file
+GSE161126,bulk RNA-seq: one count column per sample file
+GSE271590,bulk RNA-seq: gene count table with annotation and one column per sample
+GSE239717,not a count matrix: DESeq2 differential expression results
