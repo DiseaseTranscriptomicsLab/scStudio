@@ -1,0 +1,13 @@
+== repro_2.5k_server (GSE279741_2500cells.rds)
+  upload      ok           1.0s  
+  import      ok           4.0s   Successfully uploaded data.
+  add_samples ok           8.0s   Dataset ready for analysis.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  scran       ok          48.2s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  hvg         ok          54.8s   New subset of features available.
+  pca         ok          22.1s   New dimensionality reduction plot available.
+  umap        ok          26.1s   New dimensionality reduction plot available.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  clustering  ok          14.0s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
