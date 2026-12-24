@@ -79,6 +79,23 @@ If the counts are in an Excel file with extra header rows, remove the header tex
 
 **Tip:** Author-provided `.rds` objects often already contain cell-level metadata such as cluster labels and cell type annotations, which are rarely available in standard GEO count files. When an entry offers one, it is usually the quickest route.
 
+## What to do when an automatic GEO import fails
+
+When an automatic import fails, the Data interface shows **"Download failed."** and your session is left unchanged. In a test panel of 311 single-cell GEO series, 83% loaded automatically ([tests/geo_panel](tests/geo_panel)). The failures fell into the causes below, and each has a manual route through the **Upload data** panel of the same interface:
+
+| What the GEO record holds | What to do |
+|---|---|
+| Seurat or SingleCellExperiment `.rds` objects with raw counts | Download the file from GEO and upload it as "Seurat (.rds)" or "SingleCellExperiment (.rds)". |
+| AnnData `.h5ad` files | Convert to a SingleCellExperiment `.rds` (for example with [zellkonverter](https://bioconductor.org/packages/zellkonverter) in R) or to a 10X `.h5` file, then upload. |
+| `.zip` archives, or files of several assays or modalities in one record | Download, unpack and upload only the gene expression count files, as a table, MEX triplet or `.h5` file. |
+| Count tables in an unusual layout (legacy Excel, several header rows, genes in columns) | Save the table with genes in rows, cells in columns and gene names in the first column, then upload it as a table. |
+| Processed values only (normalized, log-transformed or TPM) | Out of scope: scStudio workflows start from raw counts. Look for raw counts in the GEO record or the publication. |
+| Large datasets that time out or stop the app | Run scStudio locally with Docker ([Running the App with Docker](#running-the-app-with-docker)), where memory and upload size are set by your machine, and upload the files there. |
+
+Cell annotations missing from the GEO record (for example cell types from the publication) can be added at upload with the optional metadata file: a table with one row per cell barcode.
+
+**Supported Seurat objects.** scStudio imports the raw counts of the active assay and all cell metadata from Seurat v3/v4 objects (`counts` slot) and Seurat v5 objects (`counts` layer, or split `counts.*` layers, which are joined). Normalized data, reductions and other assays are not imported; scStudio recomputes them. Objects without raw counts cannot be used ([tests/seurat_import](tests/seurat_import)).
+
 If a dataset still cannot be loaded, please contact mbica.compbio@gmail.com with the GEO accession ID.
    
 # Quality control

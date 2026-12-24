@@ -8,7 +8,7 @@ uses, at increasing numbers of cells. It was run on the public deployment
 
 GSE279741 (Sousa et al. 2024, Cell Reports): 8 samples of mouse skeletal-muscle immune cells,
 65,006 cells x 32,285 genes (Cell Ranger filtered matrices from GEO). `build_subsets.R` makes
-nested random subsets of 1k, 2.5k, 5k, 10k, 15k, 20k, 25k, 30k, 40k and 50k cells, stratified
+nested random subsets of 1k, 2.5k, 5k, 10k, 15k, 20k, 25k, 30k, 40k, 45k and 50k cells, stratified
 by sample, with a fixed seed (20261223), plus the full dataset. Each is saved as a Seurat
 object of raw counts.
 
@@ -21,6 +21,14 @@ object of raw counts.
 | 15,000 | 24,640 | 38 MB (xz) |
 | 20,000 | 25,164 | 50 MB (xz) |
 | 25,000 | 25,581 | 63 MB |
+| 30,000 | 3,000 variable genes | 7 MB (xz) |
+| 45,000 | 3,000 variable genes | 10 MB (xz) |
+| 65,006 (all) | 3,000 variable genes | 15 MB (xz) |
+
+For 30k, 45k and the full dataset, `hvg_subset.R` keeps only 3,000 highly variable genes
+before upload. They are chosen on all 65,006 cells with the rule the app uses (scran
+modelGeneVar on log-normalized counts, ranked by biological variance, FDR <= 0.05), and the
+same 3,000 genes are used at all three sizes.
 
 ## Workflow and parameters (scStudio defaults)
 
@@ -57,6 +65,22 @@ Laptop = Docker Desktop with 6 GB of memory.
 | dea (MAST) | 15.5 min / 10.4 | 30.6 min / 20.5 | 44.4 min / 31.1 | 58.1 min / 42.2 | 23.3 min / 23.5 | 5.8 min / 3.3 | 13.3 min / 5.1 | needs > 6 GB |
 | sct | 2.2 min / 7.5 | 3.4 min / 14.9 | 4.7 min / 22.8 | 5.9 min / 29.9 | 4.6 min / 15.7 | 32 s / 2.1 | 1.2 min / 4.5 | needs > 6 GB |
 
+With 3,000 variable genes (server, no gene filter in the app):
+
+| Step | Server 30k | Server 45k | Server 65k (all cells) |
+|---|---|---|---|
+| upload | 1 s / 0.7 | 1 s / 0.7 | 1 s / 0.5 |
+| import | 14 s / 0.7 | 22 s / 0.8 | 38 s / 1.2 |
+| add samples | 8 s / 0.8 | 10 s / 0.9 | 14 s / 1.2 |
+| scran | 10.2 min / 5.5 | 19.5 min / 8.4 | 25.2 min / 12.5 |
+| hvg | 16 s / 1.7 | 18 s / 2.0 | 20 s / 2.6 |
+| pca | 25 s / 2.9 | 27 s / 4.1 | 48 s / 4.9 |
+| umap | 54 s / 3.1 | 66 s / 4.1 | 88 s / 5.2 |
+| clustering | 4.9 min / 4.0 | 10.7 min / 5.6 | 20.0 min / 6.9 |
+| dea (MAST) | 12.8 min / 10.2 | 18.5 min / 14.4 | 25.7 min / 19.8 |
+| sct | 1.9 min / 7.7 | 2.4 min / 11.1 | 3.1 min / 14.7 |
+| full workflow | 31.7 min | 53.5 min | 77.5 min |
+
 Exact values, including the number of memory readings behind each peak, are in
 `results/step_memory_<run>.csv`.
 
@@ -67,6 +91,8 @@ Exact values, including the number of memory readings behind each peak, are in
 - Filtering out rarely detected genes before normalization (QC module, Genes tab) reduces
   memory: at 25k cells, keeping genes detected in more than 5% of cells (8,851 genes) used
   less memory from normalization onwards than the unfiltered 20k run.
+- Keeping only 3,000 highly variable genes runs the full dataset (65,006 cells) on the server
+  in 78 minutes, with a highest step peak of 19.8 GiB (MAST at about 0.3 GiB per 1,000 cells).
 - On a laptop, 6 GB of Docker memory runs the whole workflow at 2,500 cells. At 5,000 cells,
   MAST and SCTransform need more than 6 GB. Allow at least 12 GB for 5,000 cells and at least
   22 GB for 10,000 cells with all steps.
@@ -124,6 +150,7 @@ Image versions are in `../../environment/scstudio_images.csv`.
 | File | Contents |
 |---|---|
 | `build_subsets.R` | builds the input subsets from the GEO matrices |
+| `hvg_subset.R` | keeps the top 3,000 variable genes before upload (30k, 45k and full-dataset runs) |
 | `prefilter_genes.R` | applies the 5% gene filter before upload, for runs above 25k cells |
 | `run_workflow.R` | runs the workflow in the browser (`--server=` for a local deployment, `--qc_min_cells=` for the gene filter); writes `results/steps.csv` and `results/workflow_tokens.csv` |
 | `run_local.sh` | runs the workflow against local Docker containers and logs their memory |

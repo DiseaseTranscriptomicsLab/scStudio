@@ -1,0 +1,19 @@
+== run_45k_hvg3000_r1 (GSE279741_45000cells_hvg3000.rds)
+  upload      ok           1.0s  
+  import      ok          22.1s   Successfully uploaded data.
+  add_samples ok          10.0s   Dataset ready for analysis.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  scran       ok        1180.3s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  hvg         ok          15.0s   New subset of features available.
+  pca         ok          26.1s   New dimensionality reduction plot available.
+  umap        ok          70.2s   New dimensionality reduction plot available.
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  clustering  ok         642.3s   
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  dea         ok        1112.0s   New DEA available.
+[1] TRUE
+Unhandled promise error: Chromote: timed out waiting for response to command Page.navigate
+  sct         ok         144.5s   
+[1] TRUE
+done: run_45k_hvg3000_r1 token 8u1bq9m8e3
