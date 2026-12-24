@@ -130,3 +130,5 @@
 "repro_2.5k_server","GSE279741_2500cells.rds","pca","DIMRED","2cibezzzqc","2026-12-24T13:42:52.286Z","2026-12-24T13:43:14.373Z",22.1,"ok"," New dimensionality reduction plot available."
 "repro_2.5k_server","GSE279741_2500cells.rds","umap","DIMRED","2cibezzzqc","2026-12-24T13:43:17.971Z","2026-12-24T13:43:44.084Z",26.1,"ok"," New dimensionality reduction plot available."
 "repro_2.5k_server","GSE279741_2500cells.rds","clustering","CLUSTER","2cibezzzqc","2026-12-24T13:44:18.204Z","2026-12-24T13:44:32.252Z",14,"ok"," "
+"repro_2.5k_server","GSE279741_2500cells.rds","dea","DEA","2cibezzzqc","2026-12-24T13:45:09.068Z","2026-12-24T13:54:23.538Z",554.5,"ok"," New DEA available."
+"repro_2.5k_server","GSE279741_2500cells.rds","sct","NORM","2cibezzzqc","2026-12-24T13:54:53.598Z","2026-12-24T13:55:55.838Z",62.2,"ok"," "
